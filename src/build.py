@@ -53,6 +53,8 @@ head='''<!doctype html>
 base=':root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}[hidden]{display:none!important}img{max-width:100%}\n'
 idx=head+fonts+'<style>\n'+base+css+'</style>\n</head>\n<body>\n'+body+'<script src="k321acct.js?v='+VER+'"></script>\n<script src="app.js?v='+VER+'"></script>\n</body>\n</html>\n'
 open(os.path.join(ROOT,'index.html'),'w',encoding='utf-8').write(idx)
+for _l in ('ko','ja','id','ceb'):
+    open(os.path.join(ROOT,'i18n-'+_l+'.js'),'w',encoding='utf-8').write(rd('i18n/'+_l+'.js'))
 open(os.path.join(ROOT,'app.js'),'w',encoding='utf-8').write(js)
 open(os.path.join(ROOT,'sw.js'),'w',encoding='utf-8').write(rd('sw.tpl.js').replace('@@VER@@',VER))
 open(os.path.join(ROOT,'version.json'),'w').write(json.dumps({'v':VER})+'\n')

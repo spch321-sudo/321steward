@@ -13,7 +13,8 @@ function applyChrome(){
 
 /* ---------- 朗讀（單一 audio、背景接續、失敗改用裝置語音） ---------- */
 var TTS_URL='https://azure-tts.spch321.workers.dev';
-var VOICE={zh:'zh-TW-YunJheNeural',zs:'zh-CN-Yunfan:DragonHDLatestNeural',en:'en-US-AndrewNeural'};
+var VOICE={zh:'zh-TW-YunJheNeural',zs:'zh-CN-Yunfan:DragonHDLatestNeural',en:'en-US-AndrewNeural',ko:'ko-KR-InJoonNeural',ja:'ja-JP-KeitaNeural',id:'id-ID-ArdiNeural',ceb:'fil-PH-AngeloNeural'};
+function wsp(){return L==='en'||L==='id'||L==='ceb'||L==='ko';}
 var SILENT_WAV='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=';
 var TTS={el:null,unlocked:false,key:'',segs:[],urls:{},want:-1,gen:0,lock:null};
 var SPK={};
@@ -23,19 +24,25 @@ var EMOJI_RE=/[\uD83C-\uD83E][\uDC00-\uDFFF]|[←-⇿⌀-⏿■-➿⬀-⯿☀-�
 var BKSAY={'詩篇':1};
 function refSay(r){
  if(L==='en')return r.replace(/^(.*?)\s+(\d+):(\d+)(?:-(\d+))?$/,function(m,b,c,v,v2){return b+' chapter '+c+' verse '+v+(v2?' to '+v2:'');});
+ if(NEW[L])return r.replace(/^(.*?)\s*(\d+):(\d+)(?:-(\d+))?$/,function(m,b,c,v,v2){
+  if(L==='ko')return b+' '+c+'장 '+v+(v2?'절에서 '+v2:'')+'절';
+  if(L==='ja')return b+' '+c+'章'+v+(v2?'節から'+v2:'')+'節';
+  if(L==='id')return b+' pasal '+c+' ayat '+v+(v2?' sampai '+v2:'');
+  return b+' kapitulo '+c+' bersikulo '+v+(v2?' hangtod '+v2:'');});
  return r.replace(/^(.*?)\s*(\d+):(\d+)(?:-(\d+))?$/,function(m,b,c,v,v2){return b+c+(b==='詩篇'||b==='诗篇'?'篇':'章')+v+(v2?'到'+v2:'')+T('節','节');});
 }
 function ttsPrep(t){
  t=String(t||'').replace(EMOJI_RE,'').replace(/〔[^〕]*〕/g,'').replace(/\[[^\]]*\]/g,'');
  t=t.replace(/^\s*#{1,6}\s*/gm,'').replace(/\*\*|__|`/g,'').replace(/^\s*>\s?/gm,'').replace(/^\s*[-*•]\s+/gm,'').replace(/\|/g,'，');
  if(L==='en')return t.replace(/\s+/g,' ').replace(/\s+([,.;:!?])/g,'$1').replace(/\b321\b/g,'3 2 1');
+ if(NEW[L]){t=t.replace(/[「」『』《》〈〉“”]/g,'').replace(/——|—/g,', ').replace(/\s+/g,' ').replace(/\s+([,.;:!?])/g,'$1');var n321={ko:'삼이일',ja:'さんにいち',id:'tiga dua satu',ceb:'tulo duha usa'}[L];t=t.replace(/\b321\b/g,n321);return L==='ja'?t:t.replace(/([.!?])。/g,'$1 ').replace(/。/g,'. ').replace(/，/g,', ');}
  t=t.replace(/[「」『』《》〈〉“”]/g,'').replace(/[（(]([^）)]*)[）)]/g,'，$1，').replace(/——|—/g,'，');
  t=t.replace(/321/g,'三二一').replace(/920/g,'九二零').replace(/235/g,'二三五');
  t=t.replace(/與主同行|與神同行/g,function(m){return m.charAt(0)+m.charAt(1)+'同形';}).replace(/得著/g,'得着').replace(/數算/g,'鼠算').replace(/重生/g,'蟲生').replace(/教會/g,'叫會').replace(/應許/g,'英許');
  return t.replace(/\n+/g,'。').replace(/[，。]{2,}/g,'。');
 }
 function ttsSplit(t){
- var max=L==='en'?320:130,parts=L==='en'?t.match(/[^.!?]+[.!?]*\s*/g)||[t]:t.match(/[^。！？；]+[。！？；]*/g)||[t],out=[],cur='';
+ var ws=wsp(),max=ws?320:130,parts=ws?(t.match(/[^.!?。！？]+[.!?。！？]*\s*/g)||[t]):(L==='ja'?(t.match(/[^。！？.!?]+[。！？.!?]*/g)||[t]):(t.match(/[^。！？；]+[。！？；]*/g)||[t])),out=[],cur='';
  for(var i=0;i<parts.length;i++){var p=parts[i];if(!p.replace(/\s/g,''))continue;if(cur&&(cur+p).length>max){out.push(cur);cur='';}cur+=p;}
  if(cur)out.push(cur);return out;
 }
@@ -75,7 +82,7 @@ function ttsFallback(i,gen){
  if(gen!==TTS.gen)return;
  if(!window.speechSynthesis){toast(T('無法朗讀，請檢查網路','Cannot read aloud; check your connection'));stopSpeak();return;}
  if(!TTS.fbTold){TTS.fbTold=1;toast(T('改用裝置內建語音朗讀','Using the device voice'));}
- var u=new SpeechSynthesisUtterance(TTS.segs.slice(i).join(' '));u.lang=L==='en'?'en-US':(L==='zs'?'zh-CN':'zh-TW');u.rate=.95;
+ var u=new SpeechSynthesisUtterance(TTS.segs.slice(i).join(' '));u.lang=DLOC[L]||'en-US';u.rate=.95;
  u.onend=function(){if(gen===TTS.gen)stopSpeak();};
  TTS.want=-2;speechSynthesis.cancel();speechSynthesis.speak(u);
 }
@@ -101,11 +108,11 @@ var CARD_TPL={
 };
 var CARD_SIZE={s:[1080,1080],t:[1080,1350],p:[1080,1920]};
 var HERO_IMG=null;
-function cardFont(serif,px,b){var f=L==='en'?(serif?'Georgia,"Times New Roman",serif':'Helvetica,Arial,sans-serif'):(L==='zs'?(serif?'"Noto Serif SC","Songti SC","STSong","SimSun",serif':'"Noto Sans SC","PingFang SC",sans-serif'):(serif?'"Noto Serif TC","Songti TC","PMingLiU",serif':'"Noto Sans TC","PingFang TC",sans-serif'));return (b?'700 ':'400 ')+px+'px '+f;}
+function cardFont(serif,px,b){var f=L==='ko'?(serif?'"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo","Malgun Gothic",serif':'"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif'):L==='ja'?(serif?'"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif':'"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif'):(L==='en'||L==='id'||L==='ceb')?(serif?'Georgia,"Times New Roman",serif':'Helvetica,Arial,sans-serif'):(L==='zs'?(serif?'"Noto Serif SC","Songti SC","STSong","SimSun",serif':'"Noto Sans SC","PingFang SC",sans-serif'):(serif?'"Noto Serif TC","Songti TC","PMingLiU",serif':'"Noto Sans TC","PingFang TC",sans-serif'));return (b?'700 ':'400 ')+px+'px '+f;}
 var NO_START='，。、；：？！）」』】》〉·…—％”’',NO_END='（「『【《〈“‘';
 function wrapLines(ctx,text,maxW){
  var lines=[],cur='',i,ch;
- if(L==='en'){var ws=text.split(/\s+/);for(i=0;i<ws.length;i++){var t2=cur?cur+' '+ws[i]:ws[i];if(ctx.measureText(t2).width>maxW&&cur){lines.push(cur);cur=ws[i];}else cur=t2;}if(cur)lines.push(cur);return lines;}
+ if(wsp()){var ws=text.split(/\s+/);for(i=0;i<ws.length;i++){var t2=cur?cur+' '+ws[i]:ws[i];if(ctx.measureText(t2).width>maxW&&cur){lines.push(cur);cur=ws[i];}else cur=t2;}if(cur)lines.push(cur);return lines;}
  for(i=0;i<text.length;i++){ch=text.charAt(i);
   if(ctx.measureText(cur+ch).width>maxW&&cur&&NO_START.indexOf(ch)<0){
    if(NO_END.indexOf(cur.charAt(cur.length-1))>=0){var last=cur.charAt(cur.length-1);lines.push(cur.slice(0,-1));cur=last+ch;}else{lines.push(cur);cur=ch;}
@@ -123,8 +130,8 @@ function drawCard(cv){
  var top=m+90,grp=T('國度321空中團契','Kingdom 321 Fellowship');
  x.font=cardFont(false,34,true);x.fillStyle=tp.gold;x.fillText(grp,W/2,top);
  var gw=x.measureText(grp).width;x.fillRect(W/2-gw/2-90,top-1,60,2);x.fillRect(W/2+gw/2+30,top-1,60,2);
- var inner=W-2*m-140,body=!CARD.t?'':(/[「“『]/.test(CARD.t)?CARD.t:(L==='en'?'“'+CARD.t+'”':'「'+CARD.t+'」'));
- var fs=L==='en'?60:66,lines,lh,noteLines=[],nfs=36;
+ var inner=W-2*m-140,body=!CARD.t?'':(/[「“『]/.test(CARD.t)?CARD.t:(wsp()||NEW[L]?'“'+CARD.t+'”':'「'+CARD.t+'」'));
+ var fs=wsp()?60:66,lines,lh,noteLines=[],nfs=36;
  var avail=H-2*m-320-(CARD.n?220:0);
  for(;fs>=34;fs-=2){x.font=cardFont(true,fs,true);lines=wrapLines(x,body,inner);lh=fs*1.55;if(lines.length*lh<=avail)break;}
  if(CARD.n){x.font=cardFont(false,nfs,false);noteLines=wrapLines(x,CARD.n,inner);if(noteLines.length>4){noteLines=noteLines.slice(0,4);noteLines[3]=noteLines[3].slice(0,-1)+'…';}}
@@ -218,20 +225,21 @@ function nextMeet(now){
    if(now<en){var o={mt:mt,start:st,end:en,live:now>=st};if(o.live)return o;if(!best||st<best.start)best=o;break;}}}
  return best;
 }
-function mtTitle(mt){return L==='en'?(MT_EN[mt.title]||mt.title):T(mt.title,mt.title);}
-function wdT(d){return L==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]:T('週'+'日一二三四五六'.charAt(d),'');}
+function mtTitle(mt){return (L==='en'||NEW[L])?T(mt.title,MT_EN[mt.title]||mt.title):T(mt.title,mt.title);}
+var WDN={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ko:['일','월','화','수','목','금','토'],ja:['日','月','火','水','木','金','土'],id:['Min','Sen','Sel','Rab','Kam','Jum','Sab'],ceb:['Dom','Lun','Mar','Miy','Huw','Biy','Sab']};
+function wdT(d){return WDN[L]?WDN[L][d]:T('週'+'日一二三四五六'.charAt(d),'');}
 function hm(d){return pad(d.getHours())+':'+pad(d.getMinutes());}
 function cdText(o){
  var now=Date.now(),ms=o.live?o.end-now:o.start-now,mins=Math.max(0,Math.round(ms/6e4)),h=Math.floor(mins/60),mm=mins%60;
- var span=L==='en'?((h?h+' h ':'')+mm+' min'):((h?h+' 小時 ':'')+mm+' 分');
+ var span=L==='en'?((h?h+' h ':'')+mm+' min'):L==='ko'?((h?h+'시간 ':'')+mm+'분'):L==='ja'?((h?h+'時間':'')+mm+'分'):L==='id'?((h?h+' jam ':'')+mm+' mnt'):L==='ceb'?((h?h+' oras ':'')+mm+' min'):((h?h+' 小時 ':'')+mm+' 分');
  return o.live?T('進行中・再 ','Live now · ')+span+T(' 結束',' left'):T('還有 ','Starts in ')+span;
 }
 function daysText(ds){
  if(ds.length===7)return T('每天','Daily');
  var s=ds.slice().sort(function(a,b){return ((a+6)%7)-((b+6)%7);});
  var first=s[0],last=s[s.length-1],cont=true;for(var i=1;i<s.length;i++){if((s[i-1]+1)%7!==s[i])cont=false;}
- if(cont&&s.length>2)return L==='en'?wdT(first)+'–'+wdT(last):T('週'+'日一二三四五六'.charAt(first)+'至週'+'日一二三四五六'.charAt(last),'');
- var o=[];for(i=0;i<s.length;i++)o.push(wdT(s[i]));return o.join(L==='en'?', ':'、');
+ if(cont&&s.length>2)return WDN[L]?wdT(first)+'–'+wdT(last):T('週'+'日一二三四五六'.charAt(first)+'至週'+'日一二三四五六'.charAt(last),'');
+ var o=[];for(i=0;i<s.length;i++)o.push(wdT(s[i]));return o.join(WDN[L]?', ':'、');
 }
 function sameTz(){return new Date().getTimezoneOffset()===-480;}
 /* 在管家裡直接開團契 App（同一網站，用內嵌視窗），團契自己的頁首與底部分頁都看得到 */
@@ -265,9 +273,9 @@ function fellowCard(){
  h+='<details class="fd"><summary>'+ic('heart',17)+T('奉獻支持','Give')+'<small>'+T('支持團契的事工','Support the fellowship')+'</small></summary><div class="list">';
  var of=FEL.offering||[];
  for(i=0;i<of.length;i++){var g=of[i],acct=g.account||'';
-  h+='<div class="row of"><div class="grow"><div class="ttl">'+esc(L==='en'?(CTRY_EN[g.country]||g.country):T(g.country,g.country))+'</div><div class="meta">'+esc(L==='en'&&g.holderEn?g.holderEn:g.holder||'')+(g.bank?'・'+esc(g.bank):'')+'</div>'+
+  h+='<div class="row of"><div class="grow"><div class="ttl">'+esc((L==='en'||NEW[L])?T(g.country,CTRY_EN[g.country]||g.country):T(g.country,g.country))+'</div><div class="meta">'+esc((L==='en'||NEW[L])&&g.holderEn?g.holderEn:g.holder||'')+(g.bank?'・'+esc(g.bank):'')+'</div>'+
   (acct?'<div class="acct">'+esc(acct)+' <button class="btn ghost sm" data-act="copy" data-id="'+esc(acct.replace(/^\(\d+\)\s*/,''))+'">'+T('複製帳號','Copy')+'</button></div>':'')+
-  (g.qr?'<img class="qr" src="'+esc(g.qr)+'" alt="QR">'+(g.qrCap?'<div class="meta">'+esc(L==='en'?(g.qrCapEn||g.qrCap):g.qrCap)+'</div>':''):'')+'</div></div>';}
+  (g.qr?'<img class="qr" src="'+esc(g.qr)+'" alt="QR">'+(g.qrCap?'<div class="meta">'+esc((L==='en'||NEW[L])?(g.qrCapEn||g.qrCap):g.qrCap)+'</div>':''):'')+'</div></div>';}
  h+='</div></details>';
  h+='<div class="btns">'+(felEmbed()?'<button class="btn ghost sm" data-act="felOpen">'+ic('people',16)+T('開啟321空中團契 App','Open the Fellowship app')+'</button>':'<a class="btn ghost sm" href="'+FEL_URL+'" target="_blank" rel="noopener">'+ic('people',16)+T('開啟321空中團契 App','Open the Fellowship app')+'</a>')+'<a class="btn ghost sm" href="'+esc(FEL.youtube||FEL_DEF.youtube)+'" target="_blank" rel="noopener">'+ic('video',16)+'YouTube</a></div></section>';
  return h;
@@ -275,10 +283,10 @@ function fellowCard(){
 setInterval(function(){var el=$('felcd');if(!el)return;var o=nextMeet();if(o)el.textContent=cdText(o);},30000);
 
 /* ---------- 小智：危機求助 ---------- */
-var CRISIS_RE=/想死|不想活|自殺|自杀|輕生|轻生|結束生命|结束生命|活不下去|傷害自己|伤害自己|割腕|跳樓|跳楼|suicid|kill myself|end my life|want to die|hurt myself|self-harm/i;
+var CRISIS_RE=/想死|不想活|自殺|自杀|輕生|轻生|結束生命|结束生命|活不下去|傷害自己|伤害自己|割腕|跳樓|跳楼|suicid|kill myself|end my life|want to die|hurt myself|self-harm|죽고 ?싶|자살|자해|死にたい|消えたい|自殺|自傷|bunuh diri|ingin mati|mengakhiri hidup|menyakiti diri|gusto na (ko )?mamatay|magpakamatay|pagpakamatay|mamatay na lang/i;
 function crisisCard(){
  return '<div class="crisis"><b>'+T('你很重要，不需要一個人扛。','You matter. You don\'t have to carry this alone.')+'</b><p>'+T('如果你正想傷害自己，請現在就聯絡身邊信任的人，或撥打求助專線：','If you are thinking of harming yourself, please reach out now to someone you trust or a helpline:')+'</p>'+
- '<ul><li>'+T('台灣：安心專線 1925、生命線 1995','Taiwan: 1925 or 1995')+'</li><li>'+T('馬來西亞：Befrienders 03-7627 2929','Malaysia: Befrienders 03-7627 2929')+'</li><li>'+T('新加坡：SOS 1767','Singapore: SOS 1767')+'</li><li>'+T('紐西蘭：1737','New Zealand: 1737')+'</li><li>'+T('中國：希望24熱線 400-161-9995','China: 400-161-9995')+'</li></ul><p>'+T('有立即危險時，請撥打當地緊急電話。','If you are in immediate danger, call your local emergency number.')+'</p></div>';
+ '<ul>'+(NEW[L]?'<li>'+esc({ko:'대한민국: 자살예방상담전화 109',ja:'日本：よりそいホットライン 0120-279-338／いのちの電話 0570-783-556',id:'Indonesia: 119 ext. 8',ceb:'Pilipinas: NCMH Crisis Hotline 1553 (0966-351-4518)'}[L])+'</li>':'')+'<li>'+T('台灣：安心專線 1925、生命線 1995','Taiwan: 1925 or 1995')+'</li><li>'+T('馬來西亞：Befrienders 03-7627 2929','Malaysia: Befrienders 03-7627 2929')+'</li><li>'+T('新加坡：SOS 1767','Singapore: SOS 1767')+'</li><li>'+T('紐西蘭：1737','New Zealand: 1737')+'</li><li>'+T('中國：希望24熱線 400-161-9995','China: 400-161-9995')+'</li></ul><p>'+T('有立即危險時，請撥打當地緊急電話。','If you are in immediate danger, call your local emergency number.')+'</p></div>';
 }
 
 /* ---------- 自動更新（version.json＋SW，只動自己的快取） ---------- */

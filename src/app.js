@@ -1,17 +1,23 @@
 (function(){
 var KEY='steward321.v1',LKEY='steward321.lang';
 var ZS=/*ZSMAP*/{};
-var L='zh';
+var L='zh',D=null,NEW={ko:1,ja:1,id:1,ceb:1};
 try{L=localStorage.getItem(LKEY)||'';}catch(e){}
-/* ?lang321=：空中團契／小智問答帶入語言（zh 繁、zs 简、en；其他語言用英文） */
-try{(function(){var q=location.search||'',m=/[?&]lang321=([A-Za-z]+)/.exec(q);if(!m)return;var v={zh:'zh',zs:'zs',en:'en',ko:'en',ja:'en',id:'en',ceb:'en'}[m[1].toLowerCase()];
+/* ?lang321=：空中團契／小智問答帶入語言（zh 繁、zs 简、en、ko、ja、id、ceb） */
+try{(function(){var q=location.search||'',m=/[?&]lang321=([A-Za-z]+)/.exec(q);if(!m)return;var v={zh:'zh',zs:'zs',en:'en',ko:'ko',ja:'ja',id:'id',ceb:'ceb'}[m[1].toLowerCase()];
 if(v){L=v;try{localStorage.setItem(LKEY,v);}catch(e){}}
 q=q.replace(/([?&])lang321=[^&]*(&|$)/,function(a,b,d){return d?b:'';}).replace(/[?&]$/,'');
 try{history.replaceState(history.state,'',location.pathname+q+location.hash);}catch(e){}})();}catch(e){}
-if(L!=='zh'&&L!=='zs'&&L!=='en'){var nl=(navigator.language||'').toLowerCase();L=nl.indexOf('zh')===0?((nl.indexOf('cn')>0||nl.indexOf('hans')>0||nl.indexOf('sg')>0)?'zs':'zh'):(nl?'en':'zh');}
+if(L!=='zh'&&L!=='zs'&&L!=='en'&&!NEW[L]){var nl=(navigator.language||'').toLowerCase();L=nl.indexOf('zh')===0?((nl.indexOf('cn')>0||nl.indexOf('hans')>0||nl.indexOf('sg')>0)?'zs':'zh'):(nl.indexOf('ko')===0?'ko':nl.indexOf('ja')===0?'ja':(nl.indexOf('id')===0||nl.indexOf('in')===0)?'id':(nl.indexOf('ceb')===0)?'ceb':(nl?'en':'zh'));}
 function zs(s){var o='',c;s=String(s);for(var i=0;i<s.length;i++){c=s.charAt(i);o+=ZS[c]||c;}return o;}
-function T(zh,en){return L==='en'?en:(L==='zs'?zs(zh):zh);}
+var FE=0,LNAME={ko:'Korean (한국어)',ja:'Japanese (日本語)',id:'Indonesian (Bahasa Indonesia)',ceb:'Cebuano (Binisaya)'};
+function T(zh,en){if(NEW[L]){if(FE)return en;var k=zh+'\u0001'+en;if(D&&D.hasOwnProperty(k))return D[k];if(D&&D.hasOwnProperty(zh))return D[zh];return en;}return L==='en'?en:(L==='zs'?zs(zh):zh);}
 function tr(a){return T(a[0],a[1]);}
+function fmtP(s,a){return String(s).replace(/\{(\d+)\}/g,function(m,i){return a[+i]==null?'':a[+i];});}
+/* T2：動態字串。zh 內以 {0}{1} 為佔位；a 為參數陣列；en 為已組好的英文；b 為其他語言用的參數（預設同 a） */
+function T2(zh,en,a,b){if(NEW[L]){if(FE)return en;return (D&&D.hasOwnProperty(zh))?fmtP(D[zh],b||a):en;}if(L==='en')return en;return T(fmtP(zh,a),'');}
+function loadDict(l,cb){if(!NEW[l]){D=null;cb();return;}var w=window.__I18N&&window.__I18N[l];if(w){D=w;cb();return;}var sc=document.createElement('script');sc.src='i18n-'+l+'.js?v=@@VER@@';sc.onload=function(){D=(window.__I18N&&window.__I18N[l])||{};cb();};sc.onerror=function(){D={};cb();};(document.head||document.documentElement).appendChild(sc);}
+function start(){
 
 var PLANNER_URL='https://spch321-sudo.github.io/321planner/';
 var AI_URL='https://xiaozhi-proxy.spch321.workers.dev';
@@ -30,7 +36,7 @@ var AREAS=[
   v:'Colossians.3.23',r:['歌羅西書 3:23','Colossians 3:23']}
 ];
 var VV=/*VV*/{};
-function vt(k){var v=VV[k]||["","",""];return v[L==="zh"?0:(L==="zs"?1:2)];}
+function vt(k){if(NEW[L]){var dv=D&&D.__v&&D.__v[k];if(dv)return dv;}var v=VV[k]||["","",""];return v[L==="zh"?0:(L==="zs"?1:2)];}
 var VERSES=[["Luke.12.42", "路加福音 12:42", "Luke 12:42"], ["1Corinthians.4.2", "哥林多前書 4:2", "1 Corinthians 4:2"], ["1Peter.4.10", "彼得前書 4:10", "1 Peter 4:10"], ["Proverbs.4.23", "箴言 4:23", "Proverbs 4:23"], ["Galatians.2.20", "加拉太書 2:20", "Galatians 2:20"], ["Psalms.90.12", "詩篇 90:12", "Psalm 90:12"], ["Ephesians.5.15-16", "以弗所書 5:15-16", "Ephesians 5:15-16"], ["James.4.6", "雅各書 4:6", "James 4:6"], ["Proverbs.16.3", "箴言 16:3", "Proverbs 16:3"], ["John.15.5", "約翰福音 15:5", "John 15:5"], ["1Corinthians.10.31", "哥林多前書 10:31", "1 Corinthians 10:31"], ["Romans.12.2", "羅馬書 12:2", "Romans 12:2"], ["Philippians.4.6", "腓立比書 4:6", "Philippians 4:6"], ["Galatians.5.22-23", "加拉太書 5:22-23", "Galatians 5:22-23"], ["Proverbs.3.5-6", "箴言 3:5-6", "Proverbs 3:5-6"]];
 var REL=[['配偶','Spouse'],['家人','Family'],['屬靈同伴（2）','Companion (2)'],['屬靈父母兒女（3）','Spiritual parent/child (3)'],['屬靈戰友（5）','Co-worker (5)'],['朋友','Friend'],['同事','Colleague'],['慕道友','Seeker']];
 var CATS={give:['奉獻','Giving'],food:['飲食','Food'],home:['居住','Housing'],trans:['交通','Transport'],family:['家庭','Family'],edu:['教育','Education'],med:['醫療','Medical'],other:['其他支出','Other expense'],salary:['薪資','Salary'],bonus:['獎金','Bonus'],inc:['其他收入','Other income']};
@@ -209,7 +215,7 @@ function exChip(o){return o.ex?'<span class="chip">'+T('範例','Sample')+'</spa
 function dueChip(t){
  if(!t.due||t.done)return '';
  var n=diff(ds(),t.due);
- if(n<0)return '<span class="chip warn">'+T('逾期 '+(-n)+' 天',(-n)+' day'+(n<-1?'s':'')+' overdue')+'</span>';
+ if(n<0)return '<span class="chip warn">'+T2('逾期 {0} 天',(-n)+' day'+(n<-1?'s':'')+' overdue',[-n])+'</span>';
  if(n===0)return '<span class="chip gold">'+T('今天','Today')+'</span>';
  if(n===1)return '<span class="chip">'+T('明天','Tomorrow')+'</span>';
  return '<span class="chip">'+md(t.due)+'</span>';
@@ -232,7 +238,7 @@ function bdaySoon(p){
  var t=ds(),y=+t.slice(0,4),b=y+p.bday.slice(4),n=diff(t,b);
  if(n<0){b=(y+1)+p.bday.slice(4);n=diff(t,b);}
  if(n===0)return '<span class="chip gold">'+T('今天生日','Birthday today')+'</span>';
- if(n<=30)return '<span class="chip gold">'+T(n+' 天後生日','Birthday in '+n+' days')+'</span>';
+ if(n<=30)return '<span class="chip gold">'+T2('{0} 天後生日','Birthday in '+n+' days',[n])+'</span>';
  return '';
 }
 function opts(list,sel){var h='';for(var i=0;i<list.length;i++)h+='<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(tr(list[i]))+'</option>';return h;}
@@ -265,6 +271,11 @@ function isIn(cat){return CAT_IN.indexOf(cat)>=0;}
 /* ---------- 小智週檢討 ---------- */
 function weekRange(){var t=ds(),wk=weekKey(t);return {wk:wk,from:wk,to:addDays(wk,6),today:t};}
 function aiSystem(){
+ if(!NEW[L])return aiSystem0();
+ var o=FE;FE=1;var s0=aiSystem0();FE=o;
+ return s0.replace('Answer in English.','Answer entirely in '+LNAME[L]+', including headings, the prayer and any Bible verse; quote only verses you are certain of, in a standard '+LNAME[L]+' translation.').replace('the World English Bible','a standard '+LNAME[L]+' Bible translation');
+}
+function aiSystem0(){
  return T('你是「小智」，國度321空中團契的屬靈同伴，在321管家裡陪伴使用者做每週、每月或每年的回顧。你是一位敬虔愛神的福音派牧者，熟悉321理念：三個基礎（耶穌是我的榜樣、聖經是我的準則、聖靈是我的引導）、兩個核心（讓耶穌作王、讓耶穌得著一切的榮耀）、一個目的（建立屬神的體系）；改變觀念的八大步驟（資訊、啟示、信服、實踐、檢討、修正、反覆、繁殖）；舊人有己、新人無己；先生命、再關係、後事工；關係的次序是神、己、人、事。\n'+
  '請根據使用者這段期間的資料回應：一、具體指出神這段期間在他身上的恩典，只根據資料，不誇大、不奉承；二、誠實點出一個最需要修正的地方，連到舊人有己的根源；三、依八大步驟給下週一到三個具體、做得到的操練；四、引用一處和合本經文並註明出處，只引用你確定的經文；五、最後問一個幫助他反省的問題。\n'+
  '回答格式：語氣溫暖、簡潔，全文不超過四百字；小標題要短，可用條列；把最重要的那一句用「> 」標成引言。不要用程式碼區塊或唸不出來的裝飾符號。資料裡沒有的事不要編造。若使用者流露想傷害自己或他人的念頭，請溫柔地停下檢討，鼓勵他立刻聯絡信任的人或當地的緊急求助專線。請用'+(L==='zs'?'简体中文':'繁體中文')+'回答。\n'+
@@ -329,8 +340,8 @@ function mdHtml(s){
  return h;
 }
 function mdStrip(s){return String(s).replace(/^\s*#{1,6}\s*/gm,'').replace(/\*\*|__|`/g,'').replace(/^\s*>\s?/gm,'').replace(/^\s*[-*•]\s+/gm,'・').replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'');}
-function aiQuote(s){var m=/^\s*>\s?(.+)$/m.exec(s);if(m)return mdStrip(m[1]);var t=mdStrip(s).replace(/\n+/g,' ');var max=L==='en'?300:140;return t.length>max?t.slice(0,max)+'…':t;}
-function msgLong(s){return mdStrip(s).length>(L==='en'?420:200);}
+function aiQuote(s){var m=/^\s*>\s?(.+)$/m.exec(s);if(m)return mdStrip(m[1]);var t=mdStrip(s).replace(/\n+/g,' ');var max=(L==='en'||L==='id'||L==='ceb'||L==='ko')?300:140;return t.length>max?t.slice(0,max)+'…':t;}
+function msgLong(s){return mdStrip(s).length>((L==='en'||L==='id'||L==='ceb'||L==='ko')?420:200);}
 function foldOld(chat){var lastA=-1,i;for(i=0;i<chat.length;i++)if(chat[i].role==='assistant')lastA=i;for(i=0;i<chat.length;i++){if(chat[i].role==='assistant')chat[i].fold=(i!==lastA&&msgLong(chat[i].content));}}
 var FU={
  zh:[['下週第一步','請幫我把下週的操練排成每天做得到的小步驟。'],['憑信心禱告','請照你剛才的回答，寫一段我可以憑信心自己禱告的禱告。'],['舊人的根源','請再幫我看清楚，這週的問題背後，舊人有己的根源是什麼？'],['經文默想','請再給我一處合適的和合本經文，並帶我默想。'],['920 祝福','這週我可以怎樣具體祝福身邊的一個人？'],['時間次序','照神、己、人、事的次序，我下週的時間要怎麼調整？']],
@@ -343,7 +354,7 @@ var FU={
 /* ---------- 回顧 ---------- */
 function allSubs(){var r=[];for(var i=0;i<AREAS.length;i++)for(var j=0;j<AREAS[i].subs.length;j++)r.push({k:AREAS[i].k,n:tr(AREAS[i].subs[j])});return r;}
 function radar(cur,prev){
- var subs=allSubs(),N=subs.length,cx=170,cy=160,R=105,s='',i,lv,fs=L==='en'?10:12;
+ var subs=allSubs(),N=subs.length,cx=170,cy=160,R=105,s='',i,lv,fs=(L==='en'||L==='id'||L==='ceb'||L==='ko')?10:12;
  function pt(i,r){var an=(i*360/N-90)*Math.PI/180;return [cx+r*Math.cos(an),cy+r*Math.sin(an)];}
  function poly(vals){var p=[];for(var i=0;i<N;i++){var q=pt(i,R*vals[i]/10);p.push(q[0].toFixed(1)+','+q[1].toFixed(1));}return p.join(' ');}
  for(lv=2;lv<=10;lv+=2){var g=[];for(i=0;i<N;i++)g.push(lv);s+='<polygon points="'+poly(g)+'" fill="none" stroke="var(--line)" stroke-width="1"/>';}
@@ -360,15 +371,25 @@ function wheelVals(){if(ui.wheel)return ui.wheel;var last=S.wheels[S.wheels.leng
 
 /* ---------- 外框 ---------- */
 var TABS=[{v:'today',i:'home',g:['今','T'],s:['今日','Today']},{v:'god',i:'cross',g:['神','G'],s:['與神','God']},{v:'self',i:'self',g:['己','S'],s:['與己','Self']},{v:'people',i:'people',g:['人','O'],s:['與人','Others']},{v:'work',i:'gear',g:['事','W'],s:['與事','Work']},{v:'review',i:'chart',g:['省','R'],s:['回顧','Review']}];
-var LANGS=[['zh','繁'],['zs','简'],['en','EN']];
+var LANGS=[['zh','繁體中文','繁'],['zs','简体中文','简'],['en','English','EN'],['ko','한국어','한'],['ja','日本語','日'],['id','Bahasa Indonesia','ID'],['ceb','Cebuano','CEB']];
+var DLOC={zh:'zh-TW',zs:'zh-CN',en:'en-US',ko:'ko-KR',ja:'ja-JP',id:'id-ID',ceb:'fil-PH'};
+var LANG_OPEN=false;
+function hdateStr(d,WD,WE,ME){
+ if(L==='en')return WE[d.getDay()]+', '+ME[d.getMonth()]+' '+d.getDate();
+ var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate(),w=d.getDay();
+ if(L==='ko')return y+'년 '+m+'월 '+dd+'일 '+'일월화수목금토'.charAt(w)+'요일';
+ if(L==='ja')return y+'年'+m+'月'+dd+'日（'+'日月火水木金土'.charAt(w)+'）';
+ if(L==='id'||L==='ceb'){var MI=L==='id'?['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']:['Ene','Peb','Mar','Abr','Mayo','Hun','Hul','Ago','Set','Okt','Nob','Dis'],WI=L==='id'?['Min','Sen','Sel','Rab','Kam','Jum','Sab']:['Dom','Lun','Mar','Miy','Huw','Biy','Sab'];return WI[w]+', '+dd+' '+MI[m-1]+' '+y;}
+ return T(y+'年'+m+'月'+dd+'日 星期'+WD[w],'');
+}
 function render(){
  var d=new Date(),WD=['日','一','二','三','四','五','六'],WE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
- document.documentElement.lang=L==='en'?'en':(L==='zs'?'zh-Hans':'zh-Hant');
+ document.documentElement.lang={zh:'zh-Hant',zs:'zh-Hans',en:'en',ko:'ko',ja:'ja',id:'id',ceb:'ceb'}[L]||'en';
  document.title=T('321管家','321 Steward');
  $('brandName').textContent=T('管家','Steward');
- $('hdate').textContent=L==='en'?WE[d.getDay()]+', '+ME[d.getMonth()]+' '+d.getDate():T(d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WD[d.getDay()],'');
- var lh='';for(var j=0;j<LANGS.length;j++)lh+='<button data-act="lang" data-id="'+LANGS[j][0]+'" aria-pressed="'+(L===LANGS[j][0])+'"'+(L===LANGS[j][0]?' class="on"':'')+'>'+LANGS[j][1]+'</button>';
- $('langs').innerHTML=lh;
+ $('hdate').textContent=hdateStr(d,WD,WE,ME);
+ var lh='',cl='';for(var j=0;j<LANGS.length;j++){if(LANGS[j][0]===L)cl=LANGS[j][2];lh+='<button role="option" data-act="lang" data-id="'+LANGS[j][0]+'" aria-selected="'+(L===LANGS[j][0])+'"'+(L===LANGS[j][0]?' class="on"':'')+'>'+LANGS[j][1]+'</button>';}
+ $('langs').innerHTML='<button class="lcur" data-act="langMenu" aria-haspopup="listbox" aria-expanded="'+LANG_OPEN+'" aria-label="Language">'+cl+' ▾</button>'+(LANG_OPEN?'<div class="lmenu" role="listbox">'+lh+'</div>':'');
  var th='';
  for(var i=0;i<TABS.length;i++){var b=TABS[i],isA=b.v!=='today'&&b.v!=='review';
   th+='<button class="tab'+(view===b.v?' on':'')+'" data-act="go" data-id="'+b.v+'"'+(isA?' style="'+cvars(b.v)+'"':'')+(view===b.v?' aria-current="page"':'')+'>'+ic(b.i,24)+'<span>'+tr(b.s)+'</span></button>';}
@@ -384,8 +405,9 @@ function okUrl(u){return /^https:\/\/[^\s]+$/.test(u);}
 document.addEventListener('click',function(e){
  var el=e.target;
  while(el&&el!==document&&!(el.getAttribute&&el.getAttribute('data-act')))el=el.parentNode;
- if(!el||el===document)return;
+ if(!el||el===document){if(LANG_OPEN){LANG_OPEN=false;render();}return;}
  var act=el.getAttribute('data-act'),id=el.getAttribute('data-id'),t=ds(),i,x;
+ if(LANG_OPEN&&act!=='langMenu'&&act!=='lang'){LANG_OPEN=false;}
  switch(act){
  case 'splash':showSplash();return;
  case 'speak':speak(id,SPK[id+':t']);return;
@@ -393,7 +415,7 @@ document.addEventListener('click',function(e){
  case 'felClose':felClose(false);return;
  case 'vcard':openCard(vt(id),(function(){for(var q=0;q<VERSES.length;q++)if(VERSES[q][0]===id)return T(VERSES[q][1],VERSES[q][2]);return '';})(),'');return;
  case 'vcardA':x=area(id);openCard(vt(x.v),tr(x.r),tr(x.motto));return;
- case 'vshare':for(i=0;i<VERSES.length;i++){if(VERSES[i][0]===id){shareText((L==='en'?'“':'「')+vt(id)+(L==='en'?'”':'」')+'\n—— '+T(VERSES[i][1],VERSES[i][2]));break;}}return;
+ case 'vshare':for(i=0;i<VERSES.length;i++){if(VERSES[i][0]===id){shareText(((L==='en'||NEW[L])?'“':'「')+vt(id)+((L==='en'||NEW[L])?'”':'」')+'\n—— '+T(VERSES[i][1],VERSES[i][2]));break;}}return;
  case 'cardTpl':CARD.tpl=id;renderCard();return;
  case 'cardSize':CARD.size=id;renderCard();return;
  case 'cardShare':shareCard();return;
@@ -409,10 +431,11 @@ document.addEventListener('click',function(e){
  case 'aiFold':(function(){var rv=aiHolder();if(!rv||!rv.chat[+id])return;var m=rv.chat[+id];m.fold=!m.fold;save();var box=$('msg'+id);if(box){box.classList.toggle('fold',m.fold);el.textContent=m.fold?T('展開全文 ▾','Show all ▾'):T('收合 ▴','Collapse ▴');if(m.fold&&box.scrollIntoView)box.scrollIntoView({block:'nearest'});}})();return;
  case 'aiShare':(function(){var rv=aiHolder();if(rv&&rv.chat[+id])shareText(T('【小智週檢討】','[Weekly review]')+'\n'+mdStrip(rv.chat[+id].content));})();return;
  case 'aiImg':(function(){var rv=aiHolder();if(rv&&rv.chat[+id])openCard(aiQuote(rv.chat[+id].content),'',T('小智週檢討','Weekly review with Xiaozhi'));})();return;
- case 'aiFu':if(!ui.aiBusy){var fu=FU[L==='en'?'en':'zh'][+id];aiAsk(T(fu[1],fu[1]));}return;
+ case 'aiFu':if(!ui.aiBusy){var fu=FU[L==='zh'||L==='zs'?'zh':'en'][+id];aiAsk(NEW[L]?T(FU.zh[+id][1],FU.en[+id][1]):T(fu[1],fu[1]));}return;
  case 'enter':hideSplash();return;
  case 'go':stopSpeak();view=id;ui.reset=false;ui.schedTask=null;render();window.scrollTo(0,0);return;
- case 'lang':stopSpeak();CARD.fontTried=0;L=id;try{localStorage.setItem(LKEY,L);}catch(err){}ui.wheel=null;render();return;
+ case 'langMenu':LANG_OPEN=!LANG_OPEN;render();return;
+ case 'lang':stopSpeak();CARD.fontTried=0;LANG_OPEN=false;try{localStorage.setItem(LKEY,id);}catch(err){}ui.wheel=null;loadDict(id,function(){L=id;render();});return;
  case 't3':if(!S.top3[t])S.top3[t]=[{t:'',d:0},{t:'',d:0},{t:'',d:0}];x=S.top3[t][+id];x.d=x.d?0:1;break;
  case 'hab':i=find(S.habits,id);if(i<0)return;x=S.habits[i];if(x.log[t])delete x.log[t];else x.log[t]=1;break;
  case 'delTask':i=find(S.tasks,id);if(i>=0)S.tasks.splice(i,1);break;
@@ -490,4 +513,6 @@ felLoad();
 if(acctOn()){ACC.syncProfile(function(e,n){if(n&&view==='today')render();});loadPub(false);loadLife(false);loadRead(false);}
 updInit();
 (function(){var seen='';try{seen=localStorage.getItem(SKEY)||'';}catch(e){}if(!S.onb)showOnb();else if(seen!==ds())showSplash();if(lockOn())showLock();})();
+}
+loadDict(L,start);
 })();

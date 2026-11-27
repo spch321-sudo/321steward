@@ -1,17 +1,23 @@
 (function(){
 var KEY='steward321.v1',LKEY='steward321.lang';
-var ZS={"並":"并","亞":"亚","佔":"占","來":"来","係":"系","個":"个","們":"们","備":"备","傳":"传","傷":"伤","價":"价","優":"优","儲":"储","兒":"儿","內":"内","兩":"两","冊":"册","別":"别","刪":"删","則":"则","剛":"刚","劃":"划","動":"动","務":"务","勝":"胜","勵":"励","匯":"汇","區":"区","協":"协","參":"参","唸":"念","問":"问","啟":"启","單":"单","嗎":"吗","國":"国","圍":"围","圓":"圆","圖":"图","團":"团","報":"报","場":"场","塊":"块","媽":"妈","學":"学","寢":"寝","實":"实","寫":"写","將":"将","專":"专","對":"对","導":"导","層":"层","屬":"属","帳":"账","帶":"带","幣":"币","幫":"帮","幾":"几","強":"强","後":"后","從":"从","復":"复","悅":"悦","惡":"恶","愛":"爱","態":"态","慣":"惯","慮":"虑","憑":"凭","應":"应","懷":"怀","戰":"战","捨":"舍","掛":"挂","換":"换","撥":"拨","擇":"择","擋":"挡","據":"据","敗":"败","數":"数","斷":"断","於":"于","時":"时","暫":"暂","曆":"历","書":"书","會":"会","東":"东","條":"条","業":"业","榮":"荣","樂":"乐","樓":"楼","標":"标","樣":"样","樹":"树","機":"机","檔":"档","檢":"检","權":"权","歡":"欢","歸":"归","殺":"杀","氣":"气","沒":"没","況":"况","淺":"浅","減":"减","準":"准","溫":"温","滿":"满","潔":"洁","瀏":"浏","灣":"湾","為":"为","無":"无","熱":"热","狀":"状","獎":"奖","獻":"献","現":"现","環":"环","產":"产","畫":"画","異":"异","當":"当","疇":"畴","療":"疗","發":"发","確":"确","碼":"码","礎":"础","禱":"祷","稱":"称","穌":"稣","筆":"笔","節":"节","範":"范","簡":"简","糧":"粮","紀":"纪","約":"约","紐":"纽","純":"纯","紙":"纸","級":"级","組":"组","結":"结","絡":"络","給":"给","統":"统","經":"经","網":"网","緊":"紧","緒":"绪","線":"线","編":"编","練":"练","繳":"缴","續":"续","羅":"罗","義":"义","習":"习","聖":"圣","聯":"联","聰":"聪","職":"职","腦":"脑","與":"与","舊":"旧","華":"华","藍":"蓝","蘭":"兰","處":"处","虛":"虚","號":"号","蟲":"虫","補":"补","裝":"装","裡":"里","製":"制","複":"复","見":"见","規":"规","視":"视","親":"亲","覺":"觉","覽":"览","觀":"观","訂":"订","計":"计","訊":"讯","討":"讨","託":"托","記":"记","設":"设","許":"许","訴":"诉","註":"注","評":"评","試":"试","詩":"诗","話":"话","誇":"夸","認":"认","語":"语","誠":"诚","說":"说","誰":"谁","課":"课","調":"调","請":"请","論":"论","謀":"谋","謙":"谦","謝":"谢","謹":"谨","證":"证","識":"识","議":"议","讀":"读","變":"变","讓":"让","豈":"岂","負":"负","財":"财","責":"责","買":"买","費":"费","貼":"贴","資":"资","賜":"赐","賴":"赖","踐":"践","載":"载","輕":"轻","輪":"轮","輯":"辑","輸":"输","轉":"转","這":"这","連":"连","週":"周","進":"进","運":"运","過":"过","達":"达","適":"适","選":"选","還":"还","邊":"边","醫":"医","釘":"钉","鈕":"钮","銀":"银","錄":"录","鍵":"键","鎖":"锁","鐘":"钟","鑰":"钥","長":"长","閉":"闭","開":"开","間":"间","閱":"阅","關":"关","陰":"阴","陳":"陈","階":"阶","隨":"随","險":"险","隱":"隐","離":"离","雲":"云","電":"电","靈":"灵","靜":"静","頁":"页","項":"项","順":"顺","預":"预","領":"领","頭":"头","頻":"频","題":"题","額":"额","願":"愿","類":"类","顧":"顾","顯":"显","飯":"饭","飲":"饮","飾":"饰","餘":"余","馬":"马","驕":"骄","驗":"验","驟":"骤","體":"体","麼":"么","點":"点","齒":"齿","著":"着","藉":"藉","「":"“","」":"”"};
-var L='zh';
+var ZS={"並":"并","亞":"亚","佔":"占","來":"来","係":"系","個":"个","們":"们","備":"备","傳":"传","傷":"伤","價":"价","優":"优","儲":"储","兒":"儿","內":"内","兩":"两","冊":"册","別":"别","刪":"删","則":"则","剛":"刚","劃":"划","動":"动","務":"务","勝":"胜","勵":"励","匯":"汇","區":"区","協":"协","參":"参","唸":"念","問":"问","啟":"启","單":"单","嗎":"吗","國":"国","圍":"围","圓":"圆","圖":"图","團":"团","報":"报","場":"场","塊":"块","媽":"妈","學":"学","寢":"寝","實":"实","寫":"写","將":"将","專":"专","對":"对","導":"导","層":"层","屬":"属","帳":"账","帶":"带","幣":"币","幫":"帮","幾":"几","強":"强","後":"后","從":"从","復":"复","悅":"悦","惡":"恶","愛":"爱","態":"态","慣":"惯","慮":"虑","憑":"凭","應":"应","懷":"怀","戰":"战","捨":"舍","掛":"挂","換":"换","撥":"拨","擇":"择","擋":"挡","據":"据","敗":"败","數":"数","斷":"断","於":"于","時":"时","暫":"暂","曆":"历","書":"书","會":"会","東":"东","條":"条","業":"业","榮":"荣","樂":"乐","樓":"楼","標":"标","樣":"样","樹":"树","機":"机","檔":"档","檢":"检","權":"权","歡":"欢","歸":"归","殺":"杀","氣":"气","沒":"没","況":"况","淺":"浅","減":"减","準":"准","溫":"温","滿":"满","潔":"洁","瀏":"浏","灣":"湾","為":"为","無":"无","熱":"热","狀":"状","獎":"奖","獻":"献","現":"现","環":"环","產":"产","畫":"画","異":"异","當":"当","疇":"畴","療":"疗","發":"发","確":"确","碼":"码","礎":"础","禱":"祷","稱":"称","穌":"稣","筆":"笔","節":"节","範":"范","簡":"简","糧":"粮","紀":"纪","約":"约","紐":"纽","純":"纯","紙":"纸","級":"级","組":"组","結":"结","絡":"络","給":"给","統":"统","經":"经","網":"网","緊":"紧","緒":"绪","線":"线","編":"编","練":"练","繳":"缴","續":"续","羅":"罗","義":"义","習":"习","聖":"圣","聯":"联","聰":"聪","職":"职","腦":"脑","與":"与","舊":"旧","華":"华","藍":"蓝","蘭":"兰","處":"处","虛":"虚","號":"号","蟲":"虫","補":"补","裝":"装","裡":"里","製":"制","複":"复","見":"见","規":"规","視":"视","親":"亲","覺":"觉","覽":"览","觀":"观","訂":"订","計":"计","訊":"讯","討":"讨","託":"托","記":"记","設":"设","許":"许","訴":"诉","註":"注","評":"评","試":"试","詩":"诗","話":"话","誇":"夸","認":"认","語":"语","誠":"诚","說":"说","誰":"谁","課":"课","調":"调","請":"请","論":"论","謀":"谋","謙":"谦","謝":"谢","謹":"谨","證":"证","識":"识","議":"议","讀":"读","變":"变","讓":"让","豈":"岂","負":"负","財":"财","責":"责","買":"买","費":"费","貼":"贴","資":"资","賜":"赐","賴":"赖","踐":"践","載":"载","輕":"轻","輪":"轮","輯":"辑","輸":"输","轉":"转","這":"这","連":"连","週":"周","進":"进","運":"运","過":"过","達":"达","適":"适","選":"选","還":"还","邊":"边","醫":"医","釘":"钉","鈕":"钮","銀":"银","錄":"录","鍵":"键","鎖":"锁","鐘":"钟","鑰":"钥","長":"长","閉":"闭","開":"开","間":"间","閱":"阅","關":"关","陣":"阵","陰":"阴","陳":"陈","階":"阶","隨":"随","險":"险","隱":"隐","離":"离","雲":"云","電":"电","靈":"灵","靜":"静","頁":"页","項":"项","順":"顺","預":"预","領":"领","頭":"头","頻":"频","題":"题","額":"额","願":"愿","類":"类","顧":"顾","顯":"显","飯":"饭","飲":"饮","飾":"饰","餘":"余","馬":"马","驕":"骄","驗":"验","驟":"骤","體":"体","麼":"么","點":"点","齒":"齿","著":"着","藉":"藉","「":"“","」":"”"};
+var L='zh',D=null,NEW={ko:1,ja:1,id:1,ceb:1};
 try{L=localStorage.getItem(LKEY)||'';}catch(e){}
-/* ?lang321=：空中團契／小智問答帶入語言（zh 繁、zs 简、en；其他語言用英文） */
-try{(function(){var q=location.search||'',m=/[?&]lang321=([A-Za-z]+)/.exec(q);if(!m)return;var v={zh:'zh',zs:'zs',en:'en',ko:'en',ja:'en',id:'en',ceb:'en'}[m[1].toLowerCase()];
+/* ?lang321=：空中團契／小智問答帶入語言（zh 繁、zs 简、en、ko、ja、id、ceb） */
+try{(function(){var q=location.search||'',m=/[?&]lang321=([A-Za-z]+)/.exec(q);if(!m)return;var v={zh:'zh',zs:'zs',en:'en',ko:'ko',ja:'ja',id:'id',ceb:'ceb'}[m[1].toLowerCase()];
 if(v){L=v;try{localStorage.setItem(LKEY,v);}catch(e){}}
 q=q.replace(/([?&])lang321=[^&]*(&|$)/,function(a,b,d){return d?b:'';}).replace(/[?&]$/,'');
 try{history.replaceState(history.state,'',location.pathname+q+location.hash);}catch(e){}})();}catch(e){}
-if(L!=='zh'&&L!=='zs'&&L!=='en'){var nl=(navigator.language||'').toLowerCase();L=nl.indexOf('zh')===0?((nl.indexOf('cn')>0||nl.indexOf('hans')>0||nl.indexOf('sg')>0)?'zs':'zh'):(nl?'en':'zh');}
+if(L!=='zh'&&L!=='zs'&&L!=='en'&&!NEW[L]){var nl=(navigator.language||'').toLowerCase();L=nl.indexOf('zh')===0?((nl.indexOf('cn')>0||nl.indexOf('hans')>0||nl.indexOf('sg')>0)?'zs':'zh'):(nl.indexOf('ko')===0?'ko':nl.indexOf('ja')===0?'ja':(nl.indexOf('id')===0||nl.indexOf('in')===0)?'id':(nl.indexOf('ceb')===0)?'ceb':(nl?'en':'zh'));}
 function zs(s){var o='',c;s=String(s);for(var i=0;i<s.length;i++){c=s.charAt(i);o+=ZS[c]||c;}return o;}
-function T(zh,en){return L==='en'?en:(L==='zs'?zs(zh):zh);}
+var FE=0,LNAME={ko:'Korean (한국어)',ja:'Japanese (日本語)',id:'Indonesian (Bahasa Indonesia)',ceb:'Cebuano (Binisaya)'};
+function T(zh,en){if(NEW[L]){if(FE)return en;var k=zh+'\u0001'+en;if(D&&D.hasOwnProperty(k))return D[k];if(D&&D.hasOwnProperty(zh))return D[zh];return en;}return L==='en'?en:(L==='zs'?zs(zh):zh);}
 function tr(a){return T(a[0],a[1]);}
+function fmtP(s,a){return String(s).replace(/\{(\d+)\}/g,function(m,i){return a[+i]==null?'':a[+i];});}
+/* T2：動態字串。zh 內以 {0}{1} 為佔位；a 為參數陣列；en 為已組好的英文；b 為其他語言用的參數（預設同 a） */
+function T2(zh,en,a,b){if(NEW[L]){if(FE)return en;return (D&&D.hasOwnProperty(zh))?fmtP(D[zh],b||a):en;}if(L==='en')return en;return T(fmtP(zh,a),'');}
+function loadDict(l,cb){if(!NEW[l]){D=null;cb();return;}var w=window.__I18N&&window.__I18N[l];if(w){D=w;cb();return;}var sc=document.createElement('script');sc.src='i18n-'+l+'.js?v=v2026.1127.1156';sc.onload=function(){D=(window.__I18N&&window.__I18N[l])||{};cb();};sc.onerror=function(){D={};cb();};(document.head||document.documentElement).appendChild(sc);}
+function start(){
 
 var PLANNER_URL='https://spch321-sudo.github.io/321planner/';
 var AI_URL='https://xiaozhi-proxy.spch321.workers.dev';
@@ -30,7 +36,7 @@ var AREAS=[
   v:'Colossians.3.23',r:['歌羅西書 3:23','Colossians 3:23']}
 ];
 var VV={"1Corinthians.10.31":["所以，你們或吃或喝，無論做什麼，都要為榮耀神而行。","所以，你们或吃或喝，无论做什么，都要为荣耀神而行。","Whether therefore you eat or drink, or whatever you do, do all to the glory of God."],"1Corinthians.4.2":["所求於管家的，是要他有忠心。","所求于管家的，是要他有忠心。","Here, moreover, it is required of stewards that they be found faithful."],"1Corinthians.6.19-20":["豈不知你們的身子就是聖靈的殿嗎？這聖靈是從神而來，住在你們裡頭的；並且你們不是自己的人，因為你們是重價買來的。所以，要在你們的身子上榮耀神。","岂不知你们的身子就是圣灵的殿吗？这圣灵是从神而来，住在你们里头的；并且你们不是自己的人，因为你们是重价买来的。所以，要在你们的身子上荣耀神。","Or don’t you know that your body is a temple of the Holy Spirit who is in you, whom you have from God? You are not your own, for you were bought with a price. Therefore glorify God in your body and in your spirit, which are God’s."],"1Peter.4.10":["各人要照所得的恩賜彼此服事，作神百般恩賜的好管家。","各人要照所得的恩赐彼此服事，作神百般恩赐的好管家。","As each has received a gift, employ it in serving one another, as good managers of the grace of God in its various forms."],"Colossians.3.23":["無論做什麼，都要從心裡做，像是給主做的，不是給人做的。","无论做什么，都要从心里做，像是给主做的，不是给人做的。","And whatever you do, work heartily, as for the Lord and not for men."],"Ephesians.5.15-16":["你們要謹慎行事，不要像愚昧人，當像智慧人。要愛惜光陰，因為現今的世代邪惡。","你们要谨慎行事，不要像愚昧人，当像智慧人。要爱惜光阴，因为现今的世代邪恶。","Therefore watch carefully how you walk, not as unwise, but as wise, redeeming the time, because the days are evil."],"Galatians.2.20":["我已經與基督同釘十字架，現在活著的不再是我，乃是基督在我裡面活著；並且我如今在肉身活著，是因信神的兒子而活；他是愛我，為我捨己。","我已经与基督同钉十字架，现在活着的不再是我，乃是基督在我里面活着；并且我如今在肉身活着，是因信神的儿子而活；他是爱我，为我舍己。","I have been crucified with Christ, and it is no longer I who live, but Christ lives in me. That life which I now live in the flesh, I live by faith in the Son of God, who loved me and gave himself up for me."],"Galatians.5.22-23":["聖靈所結的果子，就是仁愛、喜樂、和平、忍耐、恩慈、良善、信實、溫柔、節制。這樣的事沒有律法禁止。","圣灵所结的果子，就是仁爱、喜乐、和平、忍耐、恩慈、良善、信实、温柔、节制。这样的事没有律法禁止。","But the fruit of the Spirit is love, joy, peace, patience, kindness, goodness, faith, gentleness, and self-control. Against such things there is no law."],"James.4.6":["但他賜更多的恩典，所以經上說：神阻擋驕傲的人，賜恩給謙卑的人。","但他赐更多的恩典，所以经上说：神阻挡骄傲的人，赐恩给谦卑的人。","But he gives more grace. Therefore it says, “God resists the proud, but gives grace to the humble.”"],"John.13.34":["我賜給你們一條新命令，乃是叫你們彼此相愛；我怎樣愛你們，你們也要怎樣相愛。","我赐给你们一条新命令，乃是叫你们彼此相爱；我怎样爱你们，你们也要怎样相爱。","A new commandment I give to you, that you love one another. Just as I have loved you, you also love one another."],"John.15.5":["我是葡萄樹，你們是枝子。常在我裡面的，我也常在他裡面，這人就多結果子；因為離了我，你們就不能做什麼。","我是葡萄树，你们是枝子。常在我里面的，我也常在他里面，这人就多结果子；因为离了我，你们就不能做什么。","I am the vine. You are the branches. He who remains in me and I in him bears much fruit, for apart from me you can do nothing."],"Luke.12.42":["主說：「誰是那忠心有見識的管家，主人派他管理家裡的人，按時分糧給他們呢？」","主说：“谁是那忠心有见识的管家，主人派他管理家里的人，按时分粮给他们呢？”","The Lord said, “Who then is the faithful and wise steward, whom his lord will set over his household, to give them their portion of food at the right times?”"],"Matthew.6.33":["你們要先求他的國和他的義，這些東西都要加給你們了。","你们要先求他的国和他的义，这些东西都要加给你们了。","But seek first God’s Kingdom and his righteousness; and all these things will be given to you as well."],"Philippians.4.6":["應當一無掛慮，只要凡事藉著禱告、祈求，和感謝，將你們所要的告訴神。","应当一无挂虑，只要凡事借着祷告、祈求，和感谢，将你们所要的告诉神。","In nothing be anxious, but in everything, by prayer and petition with thanksgiving, let your requests be made known to God."],"Proverbs.16.3":["你所做的，要交託耶和華，你所謀的，就必成立。","你所做的，要交托耶和华，你所谋的，就必成立。","Commit your deeds to the LORD, and your plans shall succeed."],"Proverbs.3.5-6":["你要專心仰賴耶和華，不可倚靠自己的聰明，在你一切所行的事上都要認定他，他必指引你的路。","你要专心仰赖耶和华，不可倚靠自己的聪明，在你一切所行的事上都要认定他，他必指引你的路。","Trust in the LORD with all your heart, and don’t lean on your own understanding. In all your ways acknowledge him, and he will make your paths straight."],"Proverbs.4.23":["你要保守你心，勝過保守一切，因為一生的果效是由心發出。","你要保守你心，胜过保守一切，因为一生的果效是由心发出。","Keep your heart with all diligence, for out of it is the wellspring of life."],"Psalms.90.12":["求你指教我們怎樣數算自己的日子，好叫我們得著智慧的心。","求你指教我们怎样数算自己的日子，好叫我们得着智慧的心。","So teach us to count our days, that we may gain a heart of wisdom."],"Romans.12.2":["不要效法這個世界，只要心意更新而變化，叫你們察驗何為神的善良、純全、可喜悅的旨意。","不要效法这个世界，只要心意更新而变化，叫你们察验何为神的善良、纯全、可喜悦的旨意。","Don’t be conformed to this world, but be transformed by the renewing of your mind, so that you may prove what is the good, well-pleasing, and perfect will of God."]};
-function vt(k){var v=VV[k]||["","",""];return v[L==="zh"?0:(L==="zs"?1:2)];}
+function vt(k){if(NEW[L]){var dv=D&&D.__v&&D.__v[k];if(dv)return dv;}var v=VV[k]||["","",""];return v[L==="zh"?0:(L==="zs"?1:2)];}
 var VERSES=[["Luke.12.42", "路加福音 12:42", "Luke 12:42"], ["1Corinthians.4.2", "哥林多前書 4:2", "1 Corinthians 4:2"], ["1Peter.4.10", "彼得前書 4:10", "1 Peter 4:10"], ["Proverbs.4.23", "箴言 4:23", "Proverbs 4:23"], ["Galatians.2.20", "加拉太書 2:20", "Galatians 2:20"], ["Psalms.90.12", "詩篇 90:12", "Psalm 90:12"], ["Ephesians.5.15-16", "以弗所書 5:15-16", "Ephesians 5:15-16"], ["James.4.6", "雅各書 4:6", "James 4:6"], ["Proverbs.16.3", "箴言 16:3", "Proverbs 16:3"], ["John.15.5", "約翰福音 15:5", "John 15:5"], ["1Corinthians.10.31", "哥林多前書 10:31", "1 Corinthians 10:31"], ["Romans.12.2", "羅馬書 12:2", "Romans 12:2"], ["Philippians.4.6", "腓立比書 4:6", "Philippians 4:6"], ["Galatians.5.22-23", "加拉太書 5:22-23", "Galatians 5:22-23"], ["Proverbs.3.5-6", "箴言 3:5-6", "Proverbs 3:5-6"]];
 var REL=[['配偶','Spouse'],['家人','Family'],['屬靈同伴（2）','Companion (2)'],['屬靈父母兒女（3）','Spiritual parent/child (3)'],['屬靈戰友（5）','Co-worker (5)'],['朋友','Friend'],['同事','Colleague'],['慕道友','Seeker']];
 var CATS={give:['奉獻','Giving'],food:['飲食','Food'],home:['居住','Housing'],trans:['交通','Transport'],family:['家庭','Family'],edu:['教育','Education'],med:['醫療','Medical'],other:['其他支出','Other expense'],salary:['薪資','Salary'],bonus:['獎金','Bonus'],inc:['其他收入','Other income']};
@@ -209,7 +215,7 @@ function exChip(o){return o.ex?'<span class="chip">'+T('範例','Sample')+'</spa
 function dueChip(t){
  if(!t.due||t.done)return '';
  var n=diff(ds(),t.due);
- if(n<0)return '<span class="chip warn">'+T('逾期 '+(-n)+' 天',(-n)+' day'+(n<-1?'s':'')+' overdue')+'</span>';
+ if(n<0)return '<span class="chip warn">'+T2('逾期 {0} 天',(-n)+' day'+(n<-1?'s':'')+' overdue',[-n])+'</span>';
  if(n===0)return '<span class="chip gold">'+T('今天','Today')+'</span>';
  if(n===1)return '<span class="chip">'+T('明天','Tomorrow')+'</span>';
  return '<span class="chip">'+md(t.due)+'</span>';
@@ -232,7 +238,7 @@ function bdaySoon(p){
  var t=ds(),y=+t.slice(0,4),b=y+p.bday.slice(4),n=diff(t,b);
  if(n<0){b=(y+1)+p.bday.slice(4);n=diff(t,b);}
  if(n===0)return '<span class="chip gold">'+T('今天生日','Birthday today')+'</span>';
- if(n<=30)return '<span class="chip gold">'+T(n+' 天後生日','Birthday in '+n+' days')+'</span>';
+ if(n<=30)return '<span class="chip gold">'+T2('{0} 天後生日','Birthday in '+n+' days',[n])+'</span>';
  return '';
 }
 function opts(list,sel){var h='';for(var i=0;i<list.length;i++)h+='<option value="'+i+'"'+(i===sel?' selected':'')+'>'+esc(tr(list[i]))+'</option>';return h;}
@@ -265,6 +271,11 @@ function isIn(cat){return CAT_IN.indexOf(cat)>=0;}
 /* ---------- 小智週檢討 ---------- */
 function weekRange(){var t=ds(),wk=weekKey(t);return {wk:wk,from:wk,to:addDays(wk,6),today:t};}
 function aiSystem(){
+ if(!NEW[L])return aiSystem0();
+ var o=FE;FE=1;var s0=aiSystem0();FE=o;
+ return s0.replace('Answer in English.','Answer entirely in '+LNAME[L]+', including headings, the prayer and any Bible verse; quote only verses you are certain of, in a standard '+LNAME[L]+' translation.').replace('the World English Bible','a standard '+LNAME[L]+' Bible translation');
+}
+function aiSystem0(){
  return T('你是「小智」，國度321空中團契的屬靈同伴，在321管家裡陪伴使用者做每週、每月或每年的回顧。你是一位敬虔愛神的福音派牧者，熟悉321理念：三個基礎（耶穌是我的榜樣、聖經是我的準則、聖靈是我的引導）、兩個核心（讓耶穌作王、讓耶穌得著一切的榮耀）、一個目的（建立屬神的體系）；改變觀念的八大步驟（資訊、啟示、信服、實踐、檢討、修正、反覆、繁殖）；舊人有己、新人無己；先生命、再關係、後事工；關係的次序是神、己、人、事。\n'+
  '請根據使用者這段期間的資料回應：一、具體指出神這段期間在他身上的恩典，只根據資料，不誇大、不奉承；二、誠實點出一個最需要修正的地方，連到舊人有己的根源；三、依八大步驟給下週一到三個具體、做得到的操練；四、引用一處和合本經文並註明出處，只引用你確定的經文；五、最後問一個幫助他反省的問題。\n'+
  '回答格式：語氣溫暖、簡潔，全文不超過四百字；小標題要短，可用條列；把最重要的那一句用「> 」標成引言。不要用程式碼區塊或唸不出來的裝飾符號。資料裡沒有的事不要編造。若使用者流露想傷害自己或他人的念頭，請溫柔地停下檢討，鼓勵他立刻聯絡信任的人或當地的緊急求助專線。請用'+(L==='zs'?'简体中文':'繁體中文')+'回答。\n'+
@@ -329,8 +340,8 @@ function mdHtml(s){
  return h;
 }
 function mdStrip(s){return String(s).replace(/^\s*#{1,6}\s*/gm,'').replace(/\*\*|__|`/g,'').replace(/^\s*>\s?/gm,'').replace(/^\s*[-*•]\s+/gm,'・').replace(/\n{3,}/g,'\n\n').replace(/^\s+|\s+$/g,'');}
-function aiQuote(s){var m=/^\s*>\s?(.+)$/m.exec(s);if(m)return mdStrip(m[1]);var t=mdStrip(s).replace(/\n+/g,' ');var max=L==='en'?300:140;return t.length>max?t.slice(0,max)+'…':t;}
-function msgLong(s){return mdStrip(s).length>(L==='en'?420:200);}
+function aiQuote(s){var m=/^\s*>\s?(.+)$/m.exec(s);if(m)return mdStrip(m[1]);var t=mdStrip(s).replace(/\n+/g,' ');var max=(L==='en'||L==='id'||L==='ceb'||L==='ko')?300:140;return t.length>max?t.slice(0,max)+'…':t;}
+function msgLong(s){return mdStrip(s).length>((L==='en'||L==='id'||L==='ceb'||L==='ko')?420:200);}
 function foldOld(chat){var lastA=-1,i;for(i=0;i<chat.length;i++)if(chat[i].role==='assistant')lastA=i;for(i=0;i<chat.length;i++){if(chat[i].role==='assistant')chat[i].fold=(i!==lastA&&msgLong(chat[i].content));}}
 var FU={
  zh:[['下週第一步','請幫我把下週的操練排成每天做得到的小步驟。'],['憑信心禱告','請照你剛才的回答，寫一段我可以憑信心自己禱告的禱告。'],['舊人的根源','請再幫我看清楚，這週的問題背後，舊人有己的根源是什麼？'],['經文默想','請再給我一處合適的和合本經文，並帶我默想。'],['920 祝福','這週我可以怎樣具體祝福身邊的一個人？'],['時間次序','照神、己、人、事的次序，我下週的時間要怎麼調整？']],
@@ -343,7 +354,7 @@ var FU={
 /* ---------- 回顧 ---------- */
 function allSubs(){var r=[];for(var i=0;i<AREAS.length;i++)for(var j=0;j<AREAS[i].subs.length;j++)r.push({k:AREAS[i].k,n:tr(AREAS[i].subs[j])});return r;}
 function radar(cur,prev){
- var subs=allSubs(),N=subs.length,cx=170,cy=160,R=105,s='',i,lv,fs=L==='en'?10:12;
+ var subs=allSubs(),N=subs.length,cx=170,cy=160,R=105,s='',i,lv,fs=(L==='en'||L==='id'||L==='ceb'||L==='ko')?10:12;
  function pt(i,r){var an=(i*360/N-90)*Math.PI/180;return [cx+r*Math.cos(an),cy+r*Math.sin(an)];}
  function poly(vals){var p=[];for(var i=0;i<N;i++){var q=pt(i,R*vals[i]/10);p.push(q[0].toFixed(1)+','+q[1].toFixed(1));}return p.join(' ');}
  for(lv=2;lv<=10;lv+=2){var g=[];for(i=0;i<N;i++)g.push(lv);s+='<polygon points="'+poly(g)+'" fill="none" stroke="var(--line)" stroke-width="1"/>';}
@@ -360,15 +371,25 @@ function wheelVals(){if(ui.wheel)return ui.wheel;var last=S.wheels[S.wheels.leng
 
 /* ---------- 外框 ---------- */
 var TABS=[{v:'today',i:'home',g:['今','T'],s:['今日','Today']},{v:'god',i:'cross',g:['神','G'],s:['與神','God']},{v:'self',i:'self',g:['己','S'],s:['與己','Self']},{v:'people',i:'people',g:['人','O'],s:['與人','Others']},{v:'work',i:'gear',g:['事','W'],s:['與事','Work']},{v:'review',i:'chart',g:['省','R'],s:['回顧','Review']}];
-var LANGS=[['zh','繁'],['zs','简'],['en','EN']];
+var LANGS=[['zh','繁體中文','繁'],['zs','简体中文','简'],['en','English','EN'],['ko','한국어','한'],['ja','日本語','日'],['id','Bahasa Indonesia','ID'],['ceb','Cebuano','CEB']];
+var DLOC={zh:'zh-TW',zs:'zh-CN',en:'en-US',ko:'ko-KR',ja:'ja-JP',id:'id-ID',ceb:'fil-PH'};
+var LANG_OPEN=false;
+function hdateStr(d,WD,WE,ME){
+ if(L==='en')return WE[d.getDay()]+', '+ME[d.getMonth()]+' '+d.getDate();
+ var y=d.getFullYear(),m=d.getMonth()+1,dd=d.getDate(),w=d.getDay();
+ if(L==='ko')return y+'년 '+m+'월 '+dd+'일 '+'일월화수목금토'.charAt(w)+'요일';
+ if(L==='ja')return y+'年'+m+'月'+dd+'日（'+'日月火水木金土'.charAt(w)+'）';
+ if(L==='id'||L==='ceb'){var MI=L==='id'?['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des']:['Ene','Peb','Mar','Abr','Mayo','Hun','Hul','Ago','Set','Okt','Nob','Dis'],WI=L==='id'?['Min','Sen','Sel','Rab','Kam','Jum','Sab']:['Dom','Lun','Mar','Miy','Huw','Biy','Sab'];return WI[w]+', '+dd+' '+MI[m-1]+' '+y;}
+ return T(y+'年'+m+'月'+dd+'日 星期'+WD[w],'');
+}
 function render(){
  var d=new Date(),WD=['日','一','二','三','四','五','六'],WE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ME=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
- document.documentElement.lang=L==='en'?'en':(L==='zs'?'zh-Hans':'zh-Hant');
+ document.documentElement.lang={zh:'zh-Hant',zs:'zh-Hans',en:'en',ko:'ko',ja:'ja',id:'id',ceb:'ceb'}[L]||'en';
  document.title=T('321管家','321 Steward');
  $('brandName').textContent=T('管家','Steward');
- $('hdate').textContent=L==='en'?WE[d.getDay()]+', '+ME[d.getMonth()]+' '+d.getDate():T(d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 星期'+WD[d.getDay()],'');
- var lh='';for(var j=0;j<LANGS.length;j++)lh+='<button data-act="lang" data-id="'+LANGS[j][0]+'" aria-pressed="'+(L===LANGS[j][0])+'"'+(L===LANGS[j][0]?' class="on"':'')+'>'+LANGS[j][1]+'</button>';
- $('langs').innerHTML=lh;
+ $('hdate').textContent=hdateStr(d,WD,WE,ME);
+ var lh='',cl='';for(var j=0;j<LANGS.length;j++){if(LANGS[j][0]===L)cl=LANGS[j][2];lh+='<button role="option" data-act="lang" data-id="'+LANGS[j][0]+'" aria-selected="'+(L===LANGS[j][0])+'"'+(L===LANGS[j][0]?' class="on"':'')+'>'+LANGS[j][1]+'</button>';}
+ $('langs').innerHTML='<button class="lcur" data-act="langMenu" aria-haspopup="listbox" aria-expanded="'+LANG_OPEN+'" aria-label="Language">'+cl+' ▾</button>'+(LANG_OPEN?'<div class="lmenu" role="listbox">'+lh+'</div>':'');
  var th='';
  for(var i=0;i<TABS.length;i++){var b=TABS[i],isA=b.v!=='today'&&b.v!=='review';
   th+='<button class="tab'+(view===b.v?' on':'')+'" data-act="go" data-id="'+b.v+'"'+(isA?' style="'+cvars(b.v)+'"':'')+(view===b.v?' aria-current="page"':'')+'>'+ic(b.i,24)+'<span>'+tr(b.s)+'</span></button>';}
@@ -384,8 +405,9 @@ function okUrl(u){return /^https:\/\/[^\s]+$/.test(u);}
 document.addEventListener('click',function(e){
  var el=e.target;
  while(el&&el!==document&&!(el.getAttribute&&el.getAttribute('data-act')))el=el.parentNode;
- if(!el||el===document)return;
+ if(!el||el===document){if(LANG_OPEN){LANG_OPEN=false;render();}return;}
  var act=el.getAttribute('data-act'),id=el.getAttribute('data-id'),t=ds(),i,x;
+ if(LANG_OPEN&&act!=='langMenu'&&act!=='lang'){LANG_OPEN=false;}
  switch(act){
  case 'splash':showSplash();return;
  case 'speak':speak(id,SPK[id+':t']);return;
@@ -393,7 +415,7 @@ document.addEventListener('click',function(e){
  case 'felClose':felClose(false);return;
  case 'vcard':openCard(vt(id),(function(){for(var q=0;q<VERSES.length;q++)if(VERSES[q][0]===id)return T(VERSES[q][1],VERSES[q][2]);return '';})(),'');return;
  case 'vcardA':x=area(id);openCard(vt(x.v),tr(x.r),tr(x.motto));return;
- case 'vshare':for(i=0;i<VERSES.length;i++){if(VERSES[i][0]===id){shareText((L==='en'?'“':'「')+vt(id)+(L==='en'?'”':'」')+'\n—— '+T(VERSES[i][1],VERSES[i][2]));break;}}return;
+ case 'vshare':for(i=0;i<VERSES.length;i++){if(VERSES[i][0]===id){shareText(((L==='en'||NEW[L])?'“':'「')+vt(id)+((L==='en'||NEW[L])?'”':'」')+'\n—— '+T(VERSES[i][1],VERSES[i][2]));break;}}return;
  case 'cardTpl':CARD.tpl=id;renderCard();return;
  case 'cardSize':CARD.size=id;renderCard();return;
  case 'cardShare':shareCard();return;
@@ -409,10 +431,11 @@ document.addEventListener('click',function(e){
  case 'aiFold':(function(){var rv=aiHolder();if(!rv||!rv.chat[+id])return;var m=rv.chat[+id];m.fold=!m.fold;save();var box=$('msg'+id);if(box){box.classList.toggle('fold',m.fold);el.textContent=m.fold?T('展開全文 ▾','Show all ▾'):T('收合 ▴','Collapse ▴');if(m.fold&&box.scrollIntoView)box.scrollIntoView({block:'nearest'});}})();return;
  case 'aiShare':(function(){var rv=aiHolder();if(rv&&rv.chat[+id])shareText(T('【小智週檢討】','[Weekly review]')+'\n'+mdStrip(rv.chat[+id].content));})();return;
  case 'aiImg':(function(){var rv=aiHolder();if(rv&&rv.chat[+id])openCard(aiQuote(rv.chat[+id].content),'',T('小智週檢討','Weekly review with Xiaozhi'));})();return;
- case 'aiFu':if(!ui.aiBusy){var fu=FU[L==='en'?'en':'zh'][+id];aiAsk(T(fu[1],fu[1]));}return;
+ case 'aiFu':if(!ui.aiBusy){var fu=FU[L==='zh'||L==='zs'?'zh':'en'][+id];aiAsk(NEW[L]?T(FU.zh[+id][1],FU.en[+id][1]):T(fu[1],fu[1]));}return;
  case 'enter':hideSplash();return;
  case 'go':stopSpeak();view=id;ui.reset=false;ui.schedTask=null;render();window.scrollTo(0,0);return;
- case 'lang':stopSpeak();CARD.fontTried=0;L=id;try{localStorage.setItem(LKEY,L);}catch(err){}ui.wheel=null;render();return;
+ case 'langMenu':LANG_OPEN=!LANG_OPEN;render();return;
+ case 'lang':stopSpeak();CARD.fontTried=0;LANG_OPEN=false;try{localStorage.setItem(LKEY,id);}catch(err){}ui.wheel=null;loadDict(id,function(){L=id;render();});return;
  case 't3':if(!S.top3[t])S.top3[t]=[{t:'',d:0},{t:'',d:0},{t:'',d:0}];x=S.top3[t][+id];x.d=x.d?0:1;break;
  case 'hab':i=find(S.habits,id);if(i<0)return;x=S.habits[i];if(x.log[t])delete x.log[t];else x.log[t]=1;break;
  case 'delTask':i=find(S.tasks,id);if(i>=0)S.tasks.splice(i,1);break;
@@ -473,7 +496,7 @@ document.addEventListener('input',function(e){
 window.addEventListener('storage',function(e){if(e.key&&e.key.indexOf('p4_sched')===0&&view==='today')render();});
 
 /* ================= 321 App 共用功能（ES5）：字級、主題、朗讀、經文美圖、空中團契、自動更新、小智強化 ================= */
-var APPVER='v2026.1111.2206';
+var APPVER='v2026.1127.1156';
 var SETK='steward321.set',SET={font:0,theme:''};
 try{var _st=JSON.parse(localStorage.getItem(SETK)||'{}');if(_st){SET.font=+_st.font||0;SET.theme=_st.theme||'';}}catch(e){}
 function saveSet(){try{localStorage.setItem(SETK,JSON.stringify(SET));}catch(e){}}
@@ -487,7 +510,8 @@ function applyChrome(){
 
 /* ---------- 朗讀（單一 audio、背景接續、失敗改用裝置語音） ---------- */
 var TTS_URL='https://azure-tts.spch321.workers.dev';
-var VOICE={zh:'zh-TW-YunJheNeural',zs:'zh-CN-Yunfan:DragonHDLatestNeural',en:'en-US-AndrewNeural'};
+var VOICE={zh:'zh-TW-YunJheNeural',zs:'zh-CN-Yunfan:DragonHDLatestNeural',en:'en-US-AndrewNeural',ko:'ko-KR-InJoonNeural',ja:'ja-JP-KeitaNeural',id:'id-ID-ArdiNeural',ceb:'fil-PH-AngeloNeural'};
+function wsp(){return L==='en'||L==='id'||L==='ceb'||L==='ko';}
 var SILENT_WAV='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAgD4AAAB9AAACABAAZGF0YQAAAAA=';
 var TTS={el:null,unlocked:false,key:'',segs:[],urls:{},want:-1,gen:0,lock:null};
 var SPK={};
@@ -497,19 +521,25 @@ var EMOJI_RE=/[\uD83C-\uD83E][\uDC00-\uDFFF]|[←-⇿⌀-⏿■-➿⬀-⯿☀-�
 var BKSAY={'詩篇':1};
 function refSay(r){
  if(L==='en')return r.replace(/^(.*?)\s+(\d+):(\d+)(?:-(\d+))?$/,function(m,b,c,v,v2){return b+' chapter '+c+' verse '+v+(v2?' to '+v2:'');});
+ if(NEW[L])return r.replace(/^(.*?)\s*(\d+):(\d+)(?:-(\d+))?$/,function(m,b,c,v,v2){
+  if(L==='ko')return b+' '+c+'장 '+v+(v2?'절에서 '+v2:'')+'절';
+  if(L==='ja')return b+' '+c+'章'+v+(v2?'節から'+v2:'')+'節';
+  if(L==='id')return b+' pasal '+c+' ayat '+v+(v2?' sampai '+v2:'');
+  return b+' kapitulo '+c+' bersikulo '+v+(v2?' hangtod '+v2:'');});
  return r.replace(/^(.*?)\s*(\d+):(\d+)(?:-(\d+))?$/,function(m,b,c,v,v2){return b+c+(b==='詩篇'||b==='诗篇'?'篇':'章')+v+(v2?'到'+v2:'')+T('節','节');});
 }
 function ttsPrep(t){
  t=String(t||'').replace(EMOJI_RE,'').replace(/〔[^〕]*〕/g,'').replace(/\[[^\]]*\]/g,'');
  t=t.replace(/^\s*#{1,6}\s*/gm,'').replace(/\*\*|__|`/g,'').replace(/^\s*>\s?/gm,'').replace(/^\s*[-*•]\s+/gm,'').replace(/\|/g,'，');
  if(L==='en')return t.replace(/\s+/g,' ').replace(/\s+([,.;:!?])/g,'$1').replace(/\b321\b/g,'3 2 1');
+ if(NEW[L]){t=t.replace(/[「」『』《》〈〉“”]/g,'').replace(/——|—/g,', ').replace(/\s+/g,' ').replace(/\s+([,.;:!?])/g,'$1');var n321={ko:'삼이일',ja:'さんにいち',id:'tiga dua satu',ceb:'tulo duha usa'}[L];t=t.replace(/\b321\b/g,n321);return L==='ja'?t:t.replace(/([.!?])。/g,'$1 ').replace(/。/g,'. ').replace(/，/g,', ');}
  t=t.replace(/[「」『』《》〈〉“”]/g,'').replace(/[（(]([^）)]*)[）)]/g,'，$1，').replace(/——|—/g,'，');
  t=t.replace(/321/g,'三二一').replace(/920/g,'九二零').replace(/235/g,'二三五');
  t=t.replace(/與主同行|與神同行/g,function(m){return m.charAt(0)+m.charAt(1)+'同形';}).replace(/得著/g,'得着').replace(/數算/g,'鼠算').replace(/重生/g,'蟲生').replace(/教會/g,'叫會').replace(/應許/g,'英許');
  return t.replace(/\n+/g,'。').replace(/[，。]{2,}/g,'。');
 }
 function ttsSplit(t){
- var max=L==='en'?320:130,parts=L==='en'?t.match(/[^.!?]+[.!?]*\s*/g)||[t]:t.match(/[^。！？；]+[。！？；]*/g)||[t],out=[],cur='';
+ var ws=wsp(),max=ws?320:130,parts=ws?(t.match(/[^.!?。！？]+[.!?。！？]*\s*/g)||[t]):(L==='ja'?(t.match(/[^。！？.!?]+[。！？.!?]*/g)||[t]):(t.match(/[^。！？；]+[。！？；]*/g)||[t])),out=[],cur='';
  for(var i=0;i<parts.length;i++){var p=parts[i];if(!p.replace(/\s/g,''))continue;if(cur&&(cur+p).length>max){out.push(cur);cur='';}cur+=p;}
  if(cur)out.push(cur);return out;
 }
@@ -549,7 +579,7 @@ function ttsFallback(i,gen){
  if(gen!==TTS.gen)return;
  if(!window.speechSynthesis){toast(T('無法朗讀，請檢查網路','Cannot read aloud; check your connection'));stopSpeak();return;}
  if(!TTS.fbTold){TTS.fbTold=1;toast(T('改用裝置內建語音朗讀','Using the device voice'));}
- var u=new SpeechSynthesisUtterance(TTS.segs.slice(i).join(' '));u.lang=L==='en'?'en-US':(L==='zs'?'zh-CN':'zh-TW');u.rate=.95;
+ var u=new SpeechSynthesisUtterance(TTS.segs.slice(i).join(' '));u.lang=DLOC[L]||'en-US';u.rate=.95;
  u.onend=function(){if(gen===TTS.gen)stopSpeak();};
  TTS.want=-2;speechSynthesis.cancel();speechSynthesis.speak(u);
 }
@@ -575,11 +605,11 @@ var CARD_TPL={
 };
 var CARD_SIZE={s:[1080,1080],t:[1080,1350],p:[1080,1920]};
 var HERO_IMG=null;
-function cardFont(serif,px,b){var f=L==='en'?(serif?'Georgia,"Times New Roman",serif':'Helvetica,Arial,sans-serif'):(L==='zs'?(serif?'"Noto Serif SC","Songti SC","STSong","SimSun",serif':'"Noto Sans SC","PingFang SC",sans-serif'):(serif?'"Noto Serif TC","Songti TC","PMingLiU",serif':'"Noto Sans TC","PingFang TC",sans-serif'));return (b?'700 ':'400 ')+px+'px '+f;}
+function cardFont(serif,px,b){var f=L==='ko'?(serif?'"Noto Serif KR","Nanum Myeongjo","Apple SD Gothic Neo","Malgun Gothic",serif':'"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif'):L==='ja'?(serif?'"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif':'"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif'):(L==='en'||L==='id'||L==='ceb')?(serif?'Georgia,"Times New Roman",serif':'Helvetica,Arial,sans-serif'):(L==='zs'?(serif?'"Noto Serif SC","Songti SC","STSong","SimSun",serif':'"Noto Sans SC","PingFang SC",sans-serif'):(serif?'"Noto Serif TC","Songti TC","PMingLiU",serif':'"Noto Sans TC","PingFang TC",sans-serif'));return (b?'700 ':'400 ')+px+'px '+f;}
 var NO_START='，。、；：？！）」』】》〉·…—％”’',NO_END='（「『【《〈“‘';
 function wrapLines(ctx,text,maxW){
  var lines=[],cur='',i,ch;
- if(L==='en'){var ws=text.split(/\s+/);for(i=0;i<ws.length;i++){var t2=cur?cur+' '+ws[i]:ws[i];if(ctx.measureText(t2).width>maxW&&cur){lines.push(cur);cur=ws[i];}else cur=t2;}if(cur)lines.push(cur);return lines;}
+ if(wsp()){var ws=text.split(/\s+/);for(i=0;i<ws.length;i++){var t2=cur?cur+' '+ws[i]:ws[i];if(ctx.measureText(t2).width>maxW&&cur){lines.push(cur);cur=ws[i];}else cur=t2;}if(cur)lines.push(cur);return lines;}
  for(i=0;i<text.length;i++){ch=text.charAt(i);
   if(ctx.measureText(cur+ch).width>maxW&&cur&&NO_START.indexOf(ch)<0){
    if(NO_END.indexOf(cur.charAt(cur.length-1))>=0){var last=cur.charAt(cur.length-1);lines.push(cur.slice(0,-1));cur=last+ch;}else{lines.push(cur);cur=ch;}
@@ -597,8 +627,8 @@ function drawCard(cv){
  var top=m+90,grp=T('國度321空中團契','Kingdom 321 Fellowship');
  x.font=cardFont(false,34,true);x.fillStyle=tp.gold;x.fillText(grp,W/2,top);
  var gw=x.measureText(grp).width;x.fillRect(W/2-gw/2-90,top-1,60,2);x.fillRect(W/2+gw/2+30,top-1,60,2);
- var inner=W-2*m-140,body=!CARD.t?'':(/[「“『]/.test(CARD.t)?CARD.t:(L==='en'?'“'+CARD.t+'”':'「'+CARD.t+'」'));
- var fs=L==='en'?60:66,lines,lh,noteLines=[],nfs=36;
+ var inner=W-2*m-140,body=!CARD.t?'':(/[「“『]/.test(CARD.t)?CARD.t:(wsp()||NEW[L]?'“'+CARD.t+'”':'「'+CARD.t+'」'));
+ var fs=wsp()?60:66,lines,lh,noteLines=[],nfs=36;
  var avail=H-2*m-320-(CARD.n?220:0);
  for(;fs>=34;fs-=2){x.font=cardFont(true,fs,true);lines=wrapLines(x,body,inner);lh=fs*1.55;if(lines.length*lh<=avail)break;}
  if(CARD.n){x.font=cardFont(false,nfs,false);noteLines=wrapLines(x,CARD.n,inner);if(noteLines.length>4){noteLines=noteLines.slice(0,4);noteLines[3]=noteLines[3].slice(0,-1)+'…';}}
@@ -692,20 +722,21 @@ function nextMeet(now){
    if(now<en){var o={mt:mt,start:st,end:en,live:now>=st};if(o.live)return o;if(!best||st<best.start)best=o;break;}}}
  return best;
 }
-function mtTitle(mt){return L==='en'?(MT_EN[mt.title]||mt.title):T(mt.title,mt.title);}
-function wdT(d){return L==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d]:T('週'+'日一二三四五六'.charAt(d),'');}
+function mtTitle(mt){return (L==='en'||NEW[L])?T(mt.title,MT_EN[mt.title]||mt.title):T(mt.title,mt.title);}
+var WDN={en:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],ko:['일','월','화','수','목','금','토'],ja:['日','月','火','水','木','金','土'],id:['Min','Sen','Sel','Rab','Kam','Jum','Sab'],ceb:['Dom','Lun','Mar','Miy','Huw','Biy','Sab']};
+function wdT(d){return WDN[L]?WDN[L][d]:T('週'+'日一二三四五六'.charAt(d),'');}
 function hm(d){return pad(d.getHours())+':'+pad(d.getMinutes());}
 function cdText(o){
  var now=Date.now(),ms=o.live?o.end-now:o.start-now,mins=Math.max(0,Math.round(ms/6e4)),h=Math.floor(mins/60),mm=mins%60;
- var span=L==='en'?((h?h+' h ':'')+mm+' min'):((h?h+' 小時 ':'')+mm+' 分');
+ var span=L==='en'?((h?h+' h ':'')+mm+' min'):L==='ko'?((h?h+'시간 ':'')+mm+'분'):L==='ja'?((h?h+'時間':'')+mm+'分'):L==='id'?((h?h+' jam ':'')+mm+' mnt'):L==='ceb'?((h?h+' oras ':'')+mm+' min'):((h?h+' 小時 ':'')+mm+' 分');
  return o.live?T('進行中・再 ','Live now · ')+span+T(' 結束',' left'):T('還有 ','Starts in ')+span;
 }
 function daysText(ds){
  if(ds.length===7)return T('每天','Daily');
  var s=ds.slice().sort(function(a,b){return ((a+6)%7)-((b+6)%7);});
  var first=s[0],last=s[s.length-1],cont=true;for(var i=1;i<s.length;i++){if((s[i-1]+1)%7!==s[i])cont=false;}
- if(cont&&s.length>2)return L==='en'?wdT(first)+'–'+wdT(last):T('週'+'日一二三四五六'.charAt(first)+'至週'+'日一二三四五六'.charAt(last),'');
- var o=[];for(i=0;i<s.length;i++)o.push(wdT(s[i]));return o.join(L==='en'?', ':'、');
+ if(cont&&s.length>2)return WDN[L]?wdT(first)+'–'+wdT(last):T('週'+'日一二三四五六'.charAt(first)+'至週'+'日一二三四五六'.charAt(last),'');
+ var o=[];for(i=0;i<s.length;i++)o.push(wdT(s[i]));return o.join(WDN[L]?', ':'、');
 }
 function sameTz(){return new Date().getTimezoneOffset()===-480;}
 /* 在管家裡直接開團契 App（同一網站，用內嵌視窗），團契自己的頁首與底部分頁都看得到 */
@@ -739,9 +770,9 @@ function fellowCard(){
  h+='<details class="fd"><summary>'+ic('heart',17)+T('奉獻支持','Give')+'<small>'+T('支持團契的事工','Support the fellowship')+'</small></summary><div class="list">';
  var of=FEL.offering||[];
  for(i=0;i<of.length;i++){var g=of[i],acct=g.account||'';
-  h+='<div class="row of"><div class="grow"><div class="ttl">'+esc(L==='en'?(CTRY_EN[g.country]||g.country):T(g.country,g.country))+'</div><div class="meta">'+esc(L==='en'&&g.holderEn?g.holderEn:g.holder||'')+(g.bank?'・'+esc(g.bank):'')+'</div>'+
+  h+='<div class="row of"><div class="grow"><div class="ttl">'+esc((L==='en'||NEW[L])?T(g.country,CTRY_EN[g.country]||g.country):T(g.country,g.country))+'</div><div class="meta">'+esc((L==='en'||NEW[L])&&g.holderEn?g.holderEn:g.holder||'')+(g.bank?'・'+esc(g.bank):'')+'</div>'+
   (acct?'<div class="acct">'+esc(acct)+' <button class="btn ghost sm" data-act="copy" data-id="'+esc(acct.replace(/^\(\d+\)\s*/,''))+'">'+T('複製帳號','Copy')+'</button></div>':'')+
-  (g.qr?'<img class="qr" src="'+esc(g.qr)+'" alt="QR">'+(g.qrCap?'<div class="meta">'+esc(L==='en'?(g.qrCapEn||g.qrCap):g.qrCap)+'</div>':''):'')+'</div></div>';}
+  (g.qr?'<img class="qr" src="'+esc(g.qr)+'" alt="QR">'+(g.qrCap?'<div class="meta">'+esc((L==='en'||NEW[L])?(g.qrCapEn||g.qrCap):g.qrCap)+'</div>':''):'')+'</div></div>';}
  h+='</div></details>';
  h+='<div class="btns">'+(felEmbed()?'<button class="btn ghost sm" data-act="felOpen">'+ic('people',16)+T('開啟321空中團契 App','Open the Fellowship app')+'</button>':'<a class="btn ghost sm" href="'+FEL_URL+'" target="_blank" rel="noopener">'+ic('people',16)+T('開啟321空中團契 App','Open the Fellowship app')+'</a>')+'<a class="btn ghost sm" href="'+esc(FEL.youtube||FEL_DEF.youtube)+'" target="_blank" rel="noopener">'+ic('video',16)+'YouTube</a></div></section>';
  return h;
@@ -749,10 +780,10 @@ function fellowCard(){
 setInterval(function(){var el=$('felcd');if(!el)return;var o=nextMeet();if(o)el.textContent=cdText(o);},30000);
 
 /* ---------- 小智：危機求助 ---------- */
-var CRISIS_RE=/想死|不想活|自殺|自杀|輕生|轻生|結束生命|结束生命|活不下去|傷害自己|伤害自己|割腕|跳樓|跳楼|suicid|kill myself|end my life|want to die|hurt myself|self-harm/i;
+var CRISIS_RE=/想死|不想活|自殺|自杀|輕生|轻生|結束生命|结束生命|活不下去|傷害自己|伤害自己|割腕|跳樓|跳楼|suicid|kill myself|end my life|want to die|hurt myself|self-harm|죽고 ?싶|자살|자해|死にたい|消えたい|自殺|自傷|bunuh diri|ingin mati|mengakhiri hidup|menyakiti diri|gusto na (ko )?mamatay|magpakamatay|pagpakamatay|mamatay na lang/i;
 function crisisCard(){
  return '<div class="crisis"><b>'+T('你很重要，不需要一個人扛。','You matter. You don\'t have to carry this alone.')+'</b><p>'+T('如果你正想傷害自己，請現在就聯絡身邊信任的人，或撥打求助專線：','If you are thinking of harming yourself, please reach out now to someone you trust or a helpline:')+'</p>'+
- '<ul><li>'+T('台灣：安心專線 1925、生命線 1995','Taiwan: 1925 or 1995')+'</li><li>'+T('馬來西亞：Befrienders 03-7627 2929','Malaysia: Befrienders 03-7627 2929')+'</li><li>'+T('新加坡：SOS 1767','Singapore: SOS 1767')+'</li><li>'+T('紐西蘭：1737','New Zealand: 1737')+'</li><li>'+T('中國：希望24熱線 400-161-9995','China: 400-161-9995')+'</li></ul><p>'+T('有立即危險時，請撥打當地緊急電話。','If you are in immediate danger, call your local emergency number.')+'</p></div>';
+ '<ul>'+(NEW[L]?'<li>'+esc({ko:'대한민국: 자살예방상담전화 109',ja:'日本：よりそいホットライン 0120-279-338／いのちの電話 0570-783-556',id:'Indonesia: 119 ext. 8',ceb:'Pilipinas: NCMH Crisis Hotline 1553 (0966-351-4518)'}[L])+'</li>':'')+'<li>'+T('台灣：安心專線 1925、生命線 1995','Taiwan: 1925 or 1995')+'</li><li>'+T('馬來西亞：Befrienders 03-7627 2929','Malaysia: Befrienders 03-7627 2929')+'</li><li>'+T('新加坡：SOS 1767','Singapore: SOS 1767')+'</li><li>'+T('紐西蘭：1737','New Zealand: 1737')+'</li><li>'+T('中國：希望24熱線 400-161-9995','China: 400-161-9995')+'</li></ul><p>'+T('有立即危險時，請撥打當地緊急電話。','If you are in immediate danger, call your local emergency number.')+'</p></div>';
 }
 
 /* ---------- 自動更新（version.json＋SW，只動自己的快取） ---------- */
@@ -967,7 +998,7 @@ function seed(){
  var t=ds(),m=t.slice(0,8);
  function h(a,si,ti){return {id:uid(),area:a,si:si,title:T(ti[0],ti[1]),log:{},per:7};}
  function k(a,si,ti,dd,p){return {id:uid(),area:a,si:si,title:T(ti[0],ti[1]),due:addDays(t,dd),pri:p,done:false,ex:true};}
- return {v:3,created:t,onb:0,name:L==='en'?'':'主耀',cals:[],vision:'',goals:[],prayers:[],fruit:{},mrev:{},cur:L==='zs'?'CNY':(L==='en'?'USD':'TWD'),budget:{},aiJ:true,
+ return {v:3,created:t,onb:0,name:(L==='en'||NEW[L])?'':'主耀',cals:[],vision:'',goals:[],prayers:[],fruit:{},mrev:{},cur:{zs:'CNY',en:'USD',ko:'KRW',ja:'JPY',id:'IDR',ceb:'PHP'}[L]||'TWD',budget:{},aiJ:true,
   home:{order:['verse','top3','sched','habits','due','more','rings','care','evening','fel'],hide:{}},
   rem:[{k:'dawn',t:'05:50'},{k:'bless',t:'12:00'},{k:'eve',t:'21:30'}],
   habits:[h('god',0,['晨讀321','Morning reading 321']),h('god',1,['安靜禱告 15 分鐘','Quiet prayer, 15 min']),h('self',0,['運動 30 分鐘','Exercise, 30 min']),h('self',0,['11 點前就寢','In bed by 11 pm']),h('people',2,['920：祝福一個人','920: bless one person']),h('work',1,['記帳','Record expenses'])],
@@ -1087,7 +1118,7 @@ function streak(h){
 function habitRow(h,withDots){
  var t=ds(),a=area(h.area),dots='',per=h.per||7,sk=streak(h),chips='';
  if(per<7)chips+='<span class="chip c" style="'+cvars(h.area)+'">'+T('本週 ','This week ')+weekDone(h,weekKey(t))+'/'+per+'</span>';
- if(sk>=2)chips+='<span class="chip gold">'+(per<7?T('連續 '+sk+' 週',sk+'-week streak'):T('連續 '+sk+' 天',sk+'-day streak'))+'</span>';
+ if(sk>=2)chips+='<span class="chip gold">'+(per<7?T2('連續 {0} 週',sk+'-week streak',[sk]):T2('連續 {0} 天',sk+'-day streak',[sk]))+'</span>';
  if(withDots){dots='<div class="dots" style="'+cvars(h.area)+'" title="'+T('最近七天','Last 7 days')+'">';for(var j=6;j>=0;j--){dots+='<i class="dot'+(h.log[addDays(t,-j)]?' on':'')+(j===0?' td':'')+'"></i>';}dots+='</div>';}
  var r='<div class="row">'+chk(h.log[t],'hab',h.id,T('今天完成：','Done today: ')+h.title,h.area)+
  '<div class="grow"><button class="ttl tbtn" data-act="edit" data-id="h:'+h.id+'">'+esc(h.title)+'</button><div class="meta">'+
@@ -1174,7 +1205,7 @@ function goalRow(g){
 function goalsCard(k){
  var a=area(k),h='<section class="card" style="'+cvars(k)+'">'+st('star',T('年度目標','Goals this year'),T('把每天的操練連到神國的目的','Link daily practice to God\'s purpose'))+'<div class="list">',n=0,i;
  for(i=0;i<S.goals.length;i++){if(S.goals[i].area===k){h+=goalRow(S.goals[i]);n++;}}
- if(!n)h+='<p class="empty">'+T('寫下今年在「'+tr(a.n)+'」上，你相信神要你成就的一到三件事。','Write one to three things you believe God wants you to reach this year in “'+tr(a.n)+'”.')+'</p>';
+ if(!n)h+='<p class="empty">'+T2('寫下今年在「{0}」上，你相信神要你成就的一到三件事。','Write one to three things you believe God wants you to reach this year in “'+tr(a.n)+'”.',[tr(a.n)])+'</p>';
  h+='</div><div class="form"><input id="ng_t_'+k+'" class="full" placeholder="'+T('新的目標','New goal')+'" aria-label="'+T('目標','Goal')+'"><label class="f" for="ng_d_'+k+'">'+T('期限','Target date')+'<input id="ng_d_'+k+'" type="date" value="'+ds().slice(0,4)+'-12-31"></label><button class="btn" style="align-self:end" data-act="addGoal" data-id="'+k+'">'+T('加入目標','Add goal')+'</button></div></section>';
  return h;
 }
@@ -1193,7 +1224,7 @@ function prayerCard(){
  for(i=0;i<S.prayers.length;i++)(S.prayers[i].ans?ans:pend).push(S.prayers[i]);
  if(!pend.length)h+='<p class="empty">'+T('還沒有代禱事項。','No prayer requests yet.')+'</p>';
  for(i=0;i<pend.length;i++){var p=pend[i];
-  h+='<div class="row"><div class="grow"><div class="ttl">'+esc(p.t)+'</div><div class="meta">'+(p.who?'<span>'+esc(p.who)+'</span>':'')+'<span class="chip">'+T('禱告 '+(diff(p.d,t)+1)+' 天','Day '+(diff(p.d,t)+1))+'</span></div></div>'+
+  h+='<div class="row"><div class="grow"><div class="ttl">'+esc(p.t)+'</div><div class="meta">'+(p.who?'<span>'+esc(p.who)+'</span>':'')+'<span class="chip">'+T2('禱告 {0} 天','Day '+(diff(p.d,t)+1),[diff(p.d,t)+1])+'</span></div></div>'+
   '<button class="btn ghost sm" data-act="ansOpen" data-id="'+p.id+'">'+T('已應允','Answered')+'</button><button class="x del" data-act="delPrayer" data-id="'+p.id+'" aria-label="'+T('刪除','Delete')+'">×</button></div>';
   if(ui.ansFor===p.id)h+='<div class="form"><textarea id="ans_t" class="full" rows="3" placeholder="'+T('神怎樣應允？寫下這段見證','How did God answer? Write the testimony')+'"></textarea><div class="btns full"><button class="btn sm" data-act="ansSave" data-id="'+p.id+'">'+T('記下見證','Save testimony')+'</button><button class="btn ghost sm" data-act="ansCancel">'+T('取消','Cancel')+'</button></div></div>';}
  h+='</div><div class="form"><input id="pr_t" class="full" placeholder="'+T('代禱事項','Prayer request')+'" aria-label="'+T('代禱事項','Prayer request')+'"><input id="pr_w" placeholder="'+T('為誰（可空白）','For whom (optional)')+'" aria-label="'+T('為誰','For whom')+'"><button class="btn" data-act="addPrayer">'+T('加入','Add')+'</button></div>';
@@ -1225,7 +1256,7 @@ function peopleExtra(){
  if(!ps.length)h+='<p class="empty">'+T('加入你的 2：家人、屬靈同伴、慕道友。','Add your “2”: family, companions, seekers.')+'</p>';
  for(var i=0;i<ps.length;i++){var p=ps[i],nd=p.last?diff(p.last,t):null,lg=p.log&&p.log[0];
   h+='<div class="row"><div class="grow"><button class="ttl tbtn" style="font-weight:700" data-act="edit" data-id="p:'+p.id+'">'+esc(p.name)+'</button><div class="meta"><span class="chip c" style="'+cvars('people')+'">'+esc(tr(REL[p.ri]||REL[0]))+'</span>'+
-  (nd===null?'<span class="chip">'+T('尚未聯絡','Not contacted yet')+'</span>':nd===0?'<span class="chip">'+T('今天聯絡過','Contacted today')+'</span>':'<span class="chip'+(nd>=14?' warn':'')+'">'+T(nd+' 天前',nd+' days ago')+'</span>')+bdaySoon(p)+exChip(p)+'</div>'+
+  (nd===null?'<span class="chip">'+T('尚未聯絡','Not contacted yet')+'</span>':nd===0?'<span class="chip">'+T('今天聯絡過','Contacted today')+'</span>':'<span class="chip'+(nd>=14?' warn':'')+'">'+T2('{0} 天前',nd+' days ago',[nd])+'</span>')+bdaySoon(p)+exChip(p)+'</div>'+
   (p.pray?'<div class="meta">'+T('代禱：','Pray for: ')+esc(p.pray)+'</div>':'')+(p.next?'<div class="meta">'+T('下一步：','Next: ')+esc(p.next)+'</div>':'')+
   (lg?'<div class="meta">'+esc(lg.d.slice(5))+'・'+esc(lg.n)+'</div>':'')+'</div>'+
   '<button class="btn ghost sm" data-act="contact" data-id="'+p.id+'">'+T('已聯絡','Contacted')+'</button><button class="x del" data-act="delPerson" data-id="'+p.id+'" aria-label="'+T('刪除','Delete')+'">×</button></div>';
@@ -1237,7 +1268,7 @@ function peopleExtra(){
 }
 
 /* ---------- 財務：幣別、預算、年度奉獻 ---------- */
-var CURS=[['TWD','NT$'],['MYR','RM'],['SGD','S$'],['NZD','NZ$'],['CNY','¥'],['HKD','HK$'],['USD','US$']];
+var CURS=[['TWD','NT$'],['MYR','RM'],['SGD','S$'],['NZD','NZ$'],['CNY','¥'],['HKD','HK$'],['USD','US$'],['KRW','₩'],['JPY','JP¥'],['IDR','Rp'],['PHP','₱']];
 function curSym(){for(var i=0;i<CURS.length;i++)if(CURS[i][0]===S.cur)return CURS[i][1];return '';}
 function money(n){return curSym()+' '+fmt(n);}
 function moneyExtra(){
@@ -1246,7 +1277,7 @@ function moneyExtra(){
   if(m.date.slice(0,4)===yr){if(isIn(m.cat))yInc+=m.amt;else if(m.cat==='give'){yGive+=m.amt;mg[+m.date.slice(5,7)-1]+=m.amt;}}
   if(m.date.slice(0,7)!==mo)continue;list.push(m);if(isIn(m.cat))inc+=m.amt;else{out+=m.amt;byCat[m.cat]=(byCat[m.cat]||0)+m.amt;if(m.cat==='give')give+=m.amt;}}
  list.sort(function(a,b){return a.date<b.date?1:-1;});
- var h='<section class="card" style="'+cvars('work')+'">'+st('coin',T('本月財務','This month'),T((+mo.slice(5))+' 月・忠心管理神所託付的','Faithful with what God entrusts'))+'<div class="figs">'+
+ var h='<section class="card" style="'+cvars('work')+'">'+st('coin',T('本月財務','This month'),T2('{0} 月・忠心管理神所託付的','Faithful with what God entrusts',[+mo.slice(5)]))+'<div class="figs">'+
  '<div class="fig in"><span>'+T('收入','Income')+'</span><b>'+money(inc)+'</b></div><div class="fig out"><span>'+T('支出','Spending')+'</span><b>'+money(out)+'</b></div><div class="fig"><span>'+T('結餘','Balance')+'</span><b>'+money(inc-out)+'</b></div></div>'+
  '<div class="giving"><span>'+T('奉獻 ','Giving ')+money(give)+'</span><i><em style="width:'+(inc?Math.min(100,Math.round(give/inc*100)):0)+'%"></em></i><b>'+(inc?Math.round(give/inc*100)+'%':'—')+'</b></div>';
  h+='<details class="fd"'+(ui.budEdit?' open':'')+'><summary>'+ic('chart',17)+T('各類支出與預算','Spending and budget')+'</summary><div class="bars">';
@@ -1256,7 +1287,7 @@ function moneyExtra(){
   (ui.budEdit?'<input type="number" inputmode="decimal" min="0" id="bud_'+c+'" data-bind="bud" data-id="'+c+'" value="'+(bg||'')+'" placeholder="'+T('每月預算','Monthly budget')+'">':'')+'</div>';}
  h+='</div><div class="btns"><button class="btn ghost sm" data-act="budEdit">'+(ui.budEdit?T('完成','Done'):T('設定預算','Set budgets'))+'</button></div></details>';
  var mx=1;for(i=0;i<12;i++)if(mg[i]>mx)mx=mg[i];
- h+='<details class="fd"><summary>'+ic('heart',17)+T(yr+' 年奉獻',yr+' giving')+'<small>'+money(yGive)+(yInc?T('・佔收入 ',' · ')+Math.round(yGive/yInc*100)+'%':'')+'</small></summary><div class="ybars">';
+ h+='<details class="fd"><summary>'+ic('heart',17)+T2('{0} 年奉獻',yr+' giving',[yr])+'<small>'+money(yGive)+(yInc?T('・佔收入 ',' · ')+Math.round(yGive/yInc*100)+'%':'')+'</small></summary><div class="ybars">';
  for(i=0;i<12;i++)h+='<div><i style="height:'+Math.round(mg[i]/mx*60)+'px"></i><span>'+(i+1)+'</span></div>';
  h+='</div></details><div class="list">';
  if(!list.length)h+='<p class="empty">'+T('本月還沒有紀錄。','No entries this month.')+'</p>';
@@ -1308,7 +1339,7 @@ function homePart(k){
   return '<section class="versecard"><span class="vlabel">'+ic('book',18)+T('今日經文','Today\'s verse')+'</span><blockquote class="verse">'+esc(vt(v[0]))+'</blockquote><p class="ref">'+T(v[1],v[2])+'</p><div class="btns">'+spkBtn('vtoday',vt(v[0])+(L==='en'?' ':'。')+refSay(T(v[1],v[2])),T('今日經文','Today\'s verse'))+'<button class="btn ghost sm" data-act="vcard" data-id="'+v[0]+'">'+ic('image',16)+T('經文美圖','Verse card')+'</button><button class="btn ghost sm" data-act="vshare" data-id="'+v[0]+'">'+ic('share',16)+T('分享','Share')+'</button></div></section>';}
  if(k==='top3'){var t3=S.top3[t]||[{t:'',d:0},{t:'',d:0},{t:'',d:0}];
   h='<section class="card">'+st('list',T('今日三件要事','Three priorities today'),S.vision?T('異象：','Vision: ')+esc(S.vision.length>40?S.vision.slice(0,40)+'…':S.vision):T('先求祂的國，再排我的事','Seek His kingdom first'))+'<div class="list">';
-  for(i=0;i<3;i++){var lb=T('第'+cn[i]+'件要事','Priority '+(i+1));h+='<div class="row">'+chk(t3[i].d,'t3',i,lb)+'<input id="t3_'+i+'" data-bind="t3" data-id="'+i+'" value="'+esc(t3[i].t)+'" placeholder="'+lb+'" aria-label="'+lb+'"></div>';}
+  for(i=0;i<3;i++){var lb=T2('第{0}件要事','Priority '+(i+1),[cn[i]],[i+1]);h+='<div class="row">'+chk(t3[i].d,'t3',i,lb)+'<input id="t3_'+i+'" data-bind="t3" data-id="'+i+'" value="'+esc(t3[i].t)+'" placeholder="'+lb+'" aria-label="'+lb+'"></div>';}
   var sug=[];for(i=0;i<S.tasks.length&&sug.length<4;i++){var tk=S.tasks[i];if(!tk.done&&tk.gid&&(!tk.due||tk.due<=addDays(t,7)))sug.push(tk);}
   if(sug.length){h+='<div class="fu"><span class="meta">'+T('從目標挑：','From goals:')+'</span>';for(i=0;i<sug.length;i++)h+='<button class="chip-btn" data-act="pickTop" data-id="'+sug[i].id+'">'+esc(sug[i].title)+'</button>';h+='</div>';}
   return h+'</div></section>';}
@@ -1326,7 +1357,7 @@ function homePart(k){
  if(k==='care'){var ps=peopleSorted();h='<section class="card" style="'+cvars('people')+'">'+st('heart',T('920 今日祝福','920: bless someone today'),T('每個與我有關係的人，都是我的 2','Everyone in my life is my “2”'));
   if(!ps.length)return h+'<p class="empty">'+T('到「人」頁加入關懷名單，管家每天提醒你祝福一個人。','Add people on the Others page and the Steward will remind you to bless one each day.')+'</p></section>';
   var p0=ps[0],nd=p0.last?diff(p0.last,t):null;
-  return h+'<div class="row" style="border:0"><div class="grow"><div class="ttl" style="font-size:19px;font-weight:700">'+esc(p0.name)+'</div><div class="meta"><span class="chip c" style="'+cvars('people')+'">'+esc(tr(REL[p0.ri]||REL[0]))+'</span>'+(nd===null?'<span class="chip">'+T('尚未聯絡','Not contacted yet')+'</span>':'<span class="chip'+(nd>=14?' warn':'')+'">'+T(nd+' 天沒聯絡',nd+' days since contact')+'</span>')+bdaySoon(p0)+exChip(p0)+'</div>'+
+  return h+'<div class="row" style="border:0"><div class="grow"><div class="ttl" style="font-size:19px;font-weight:700">'+esc(p0.name)+'</div><div class="meta"><span class="chip c" style="'+cvars('people')+'">'+esc(tr(REL[p0.ri]||REL[0]))+'</span>'+(nd===null?'<span class="chip">'+T('尚未聯絡','Not contacted yet')+'</span>':'<span class="chip'+(nd>=14?' warn':'')+'">'+T2('{0} 天沒聯絡',nd+' days since contact',[nd])+'</span>')+bdaySoon(p0)+exChip(p0)+'</div>'+
   (p0.pray?'<div class="meta">'+T('代禱：','Pray for: ')+esc(p0.pray)+'</div>':'')+(p0.next?'<div class="meta">'+T('下一步：','Next: ')+esc(p0.next)+'</div>':'')+'</div><button class="btn sm" data-act="contact" data-id="'+p0.id+'">'+T('已聯絡','Contacted')+'</button></div>'+
   (ui.logFor===p0.id?'<div class="form"><input id="cl_n" class="full" placeholder="'+T('這次聊了什麼？（可空白）','What did you talk about? (optional)')+'"><input id="cl_x" class="full" value="'+esc(p0.next||'')+'" placeholder="'+T('下一步','Next step')+'"><div class="btns full"><button class="btn sm" data-act="logSave" data-id="'+p0.id+'">'+T('記下來','Save')+'</button><button class="btn ghost sm" data-act="logCancel">'+T('略過','Skip')+'</button></div></div>':'')+'</section>';}
  if(k==='evening')return '<section class="card">'+st('moon',T('晚間省察','Evening reflection'),T('凡事謝恩，把榮耀歸給耶穌','Give thanks in everything'))+jText('thanks',T('今天感恩的事','What I thank God for today'),T('今天神在哪裡施恩給我？','Where did God show me grace today?'))+'</section>';
@@ -1411,12 +1442,13 @@ function shareSummary(){
 /* ---------- 小智：週、月、年回顧 ---------- */
 function rangeOf(mode){
  var t=ds();
- if(mode==='m'){var f=t.slice(0,8)+'01',p=pd(f);return {key:'M'+t.slice(0,7),from:f,to:ds(new Date(p.getFullYear(),p.getMonth()+1,0)),today:t,label:T((+t.slice(5,7))+' 月',t.slice(0,7))};}
- if(mode==='y')return {key:'Y'+t.slice(0,4),from:t.slice(0,4)+'-01-01',to:t.slice(0,4)+'-12-31',today:t,label:T(t.slice(0,4)+' 年',t.slice(0,4))};
- var wk=weekKey(t);return {key:wk,from:wk,to:addDays(wk,6),today:t,label:T(md(wk)+' 起這週','Week of '+md(wk))};
+ if(mode==='m'){var f=t.slice(0,8)+'01',p=pd(f);return {key:'M'+t.slice(0,7),from:f,to:ds(new Date(p.getFullYear(),p.getMonth()+1,0)),today:t,label:T2('{0} 月',t.slice(0,7),[+t.slice(5,7)])};}
+ if(mode==='y')return {key:'Y'+t.slice(0,4),from:t.slice(0,4)+'-01-01',to:t.slice(0,4)+'-12-31',today:t,label:T2('{0} 年',t.slice(0,4),[t.slice(0,4)])};
+ var wk=weekKey(t);return {key:wk,from:wk,to:addDays(wk,6),today:t,label:T2('{0} 起這週','Week of '+md(wk),[md(wk)])};
 }
 function aiHolder(){var r=rangeOf(ui.aiMode);if(ui.aiMode==='w'){if(!S.reviews[r.key])S.reviews[r.key]={};return S.reviews[r.key];}if(!S.mrev[r.key])S.mrev[r.key]={};return S.mrev[r.key];}
-function ctxFor(mode){
+function ctxFor(mode){var o=FE;if(NEW[L])FE=1;try{return ctxFor0(mode);}finally{FE=o;}}
+function ctxFor0(mode){
  var r=rangeOf(mode),lines=[],i,j,d,a,end=r.today<r.to?r.today:r.to,lim=mode==='w'?40:mode==='m'?25:30;
  lines.push(T('範圍：','Period: ')+r.from+' ~ '+end);
  if(S.vision)lines.push(T('【我的異象】','[My vision] ')+S.vision);
@@ -1452,7 +1484,8 @@ function ctxFor(mode){
  return lines.join('\n');
 }
 function weekContext(){return ctxFor('w');}
-function aiIntro(mode){var M={w:['週檢討','weekly review'],m:['月回顧','monthly review'],y:['年度回顧','yearly review']}[mode];return T('以下是我在321管家的紀錄，請陪我做'+M[0]+'。\n\n','Here is my record in the 321 Steward. Please walk me through a '+M[1]+'.\n\n');}
+function aiIntro(mode){var o=FE;if(NEW[L])FE=1;try{return aiIntro0(mode);}finally{FE=o;}}
+function aiIntro0(mode){var M={w:['週檢討','weekly review'],m:['月回顧','monthly review'],y:['年度回顧','yearly review']}[mode];return T('以下是我在321管家的紀錄，請陪我做'+M[0]+'。\n\n','Here is my record in the 321 Steward. Please walk me through a '+M[1]+'.\n\n');}
 function aiStart(){
  var hd=aiHolder(),mode=ui.aiMode,msgs=[{role:'user',content:aiIntro(mode)+ctxFor(mode)}];
  hd.chat=msgs;ui.aiBusy=true;ui.aiErr='';ui.crisis=false;stopSpeak();save();render();
@@ -1473,12 +1506,12 @@ function aiCard(){
  for(i=0;i<MODES.length;i++)h+='<button data-act="aiMode" data-id="'+MODES[i][0]+'"'+(ui.aiMode===MODES[i][0]?' class="on"':'')+'>'+tr(MODES[i][1])+'</button>';
  h+='</div>';
  if(!chat.length){
-  h+='<p class="empty">'+T('小智會讀'+r.label+'的操練、事項、目標、禱告、九果和你寫的檢討，給你肯定、提醒和接下來的操練建議。關懷名單只送出人數，不送名字和聯絡資料。','Xiaozhi reads your practices, to-dos, goals, prayers, fruit and reviews for '+r.label+', then offers encouragement, honest correction and next steps. Only counts from your care list are sent.')+(S.aiJ?'':T('（目前設定為不分享筆記內容）',' (Journal notes are not shared.)'))+'</p>'+
+  h+='<p class="empty">'+T2('小智會讀{0}的操練、事項、目標、禱告、九果和你寫的檢討，給你肯定、提醒和接下來的操練建議。關懷名單只送出人數，不送名字和聯絡資料。','Xiaozhi reads your practices, to-dos, goals, prayers, fruit and reviews for '+r.label+', then offers encouragement, honest correction and next steps. Only counts from your care list are sent.',[r.label])+(S.aiJ?'':T('（目前設定為不分享筆記內容）',' (Journal notes are not shared.)'))+'</p>'+
   '<div class="btns"><button class="btn" data-act="aiStart"'+(ui.aiBusy?' disabled':'')+'>'+ic('spark',16)+T('請小智陪我回顧','Start with Xiaozhi')+'</button></div>';
  }else{
   h+='<div class="chat">';
   for(i=0;i<chat.length;i++){var m=chat[i];
-   if(i===0){h+='<div class="msg me"><small>'+T('已送出'+r.label+'的摘要','Sent the summary for '+r.label)+'</small></div>';continue;}
+   if(i===0){h+='<div class="msg me"><small>'+T2('已送出{0}的摘要','Sent the summary for '+r.label,[r.label])+'</small></div>';continue;}
    if(m.role!=='assistant'){h+='<div class="msg me">'+esc(m.content)+'</div>';continue;}
    var lg=msgLong(m.content),key='ai'+r.key+'_'+i;
    h+='<div class="msg ai'+(m.fold&&lg?' fold':'')+'" id="msg'+i+'"><div class="who">'+ic('spark',15)+T('小智','Xiaozhi')+'</div><div class="msg-body">'+mdHtml(m.content)+'</div>'+
@@ -1486,7 +1519,7 @@ function aiCard(){
     '<div class="msg-act">'+spkBtn(key,mdStrip(m.content),T('小智回顧','Review'))+
     '<button class="btn ghost sm" data-act="aiShare" data-id="'+i+'">'+ic('share',16)+T('分享','Share')+'</button>'+
     '<button class="btn ghost sm" data-act="aiImg" data-id="'+i+'">'+ic('image',16)+T('做成美圖','Card')+'</button></div></div>';
-   if(i===last&&m.ok&&!ui.aiBusy){var fu=FU[L==='en'?'en':'zh'];h+='<div class="fu">';for(var j=0;j<fu.length;j++)h+='<button class="chip-btn" data-act="aiFu" data-id="'+j+'">'+esc(T(fu[j][0],fu[j][0]))+'</button>';h+='</div>';}
+   if(i===last&&m.ok&&!ui.aiBusy){var fu=FU[L==='zh'||L==='zs'?'zh':'en'];h+='<div class="fu">';for(var j=0;j<fu.length;j++)h+='<button class="chip-btn" data-act="aiFu" data-id="'+j+'">'+esc(NEW[L]?T(FU.zh[j][0],FU.en[j][0]):T(fu[j][0],fu[j][0]))+'</button>';h+='</div>';}
   }
   if(ui.aiBusy)h+='<div class="msg ai"><p class="empty">'+(ui.aiCont?T('小智還在接著寫…','Xiaozhi is still writing…'):T('小智正在禱告思想……','Xiaozhi is thinking…'))+'</p></div>';
   h+='</div>';
@@ -1544,7 +1577,7 @@ function cloudPanel(){
 }
 function restoreConfirm(){
  if(!ui.restore)return '';var o=ui.restore,n=(o.tasks||[]).length,j=Object.keys(o.journal||{}).length;
- return '<div class="banner"><span>'+T('找到備份：'+n+' 個事項、'+j+' 天筆記。還原後會取代這支手機上目前的資料。','Backup found: '+n+' to-dos, '+j+' days of notes. Restoring replaces the data on this phone.')+'</span><button class="btn danger sm" data-act="restoreYes">'+T('確定還原','Restore')+'</button><button class="btn ghost sm" data-act="restoreNo">'+T('取消','Cancel')+'</button></div>';
+ return '<div class="banner"><span>'+T2('找到備份：{0} 個事項、{1} 天筆記。還原後會取代這支手機上目前的資料。','Backup found: '+n+' to-dos, '+j+' days of notes. Restoring replaces the data on this phone.',[n,j])+'</span><button class="btn danger sm" data-act="restoreYes">'+T('確定還原','Restore')+'</button><button class="btn ghost sm" data-act="restoreNo">'+T('取消','Cancel')+'</button></div>';
 }
 function vReview(){
  var r=weekRange(),wk=r.wk,h='',i,cur,subs,last,TABS2=[['rev',['回顧','Review']],['goal',['異象與目標','Vision & goals']],['set',['設定','Settings']]];
@@ -1560,7 +1593,7 @@ function vReview(){
  h+='</div></section>';
  var rv=S.reviews[wk]||{};
  function rt(f,label,ph){return '<label class="f" for="rv_'+f+'">'+label+'<textarea id="rv_'+f+'" data-bind="rv" data-f="'+f+'" placeholder="'+esc(ph)+'">'+esc(rv[f]||'')+'</textarea></label>';}
- h+='<section class="card">'+st('pen',T('本週檢討','My weekly review'),T(md(wk)+' 起這一週','Week of '+md(wk)))+
+ h+='<section class="card">'+st('pen',T('本週檢討','My weekly review'),T2('{0} 起這一週','Week of '+md(wk),[md(wk)]))+
  rt('rev',T('資訊與啟示','Information & revelation'),T('這週神透過經文、聚會、環境讓我看見什麼？','What did God show me this week?'))+
  rt('do',T('信服與實踐','Conviction & practice'),T('我真的相信、也行出來的是什麼？','What did I truly believe and live out?'))+
  rt('fix',T('檢討與修正','Review & correction'),T('哪裡又回到舊人有己？要怎麼修正？','Where did I slip back into the old self? How will I correct it?'))+
@@ -1568,7 +1601,7 @@ function vReview(){
  h+=aiCard();
  h+=shareCard();
  h+=fruitCard();
- h+='<section class="card">'+st('star',T('生命之輪','Life wheel'),(last?T('虛線是 '+last.date+' 的評估','Dashed line: '+last.date):T('1 分最弱，10 分最滿足','1 = weakest, 10 = most fulfilled')))+'<div id="radar">'+radar(cur,last?last.v:null)+'</div><div class="sliders">';
+ h+='<section class="card">'+st('star',T('生命之輪','Life wheel'),(last?T2('虛線是 {0} 的評估','Dashed line: '+last.date,[last.date]):T('1 分最弱，10 分最滿足','1 = weakest, 10 = most fulfilled')))+'<div id="radar">'+radar(cur,last?last.v:null)+'</div><div class="sliders">';
  for(i=0;i<subs.length;i++){h+='<label class="sl" for="w_'+i+'" style="'+cvars(subs[i].k)+'"><span>'+tr(area(subs[i].k).g)+'・'+esc(subs[i].n)+'</span><b id="wv_'+i+'">'+cur[i]+'</b><input id="w_'+i+'" type="range" min="1" max="10" step="1" value="'+cur[i]+'" data-bind="w" data-id="'+i+'"></label>';}
  h+='</div><div class="btns"><button class="btn" data-act="saveWheel">'+T('儲存今天的評估','Save today\'s assessment')+'</button></div></section>';
  return h;
@@ -1648,7 +1681,7 @@ function plusAct(act,id,el,e){
  case 'readRefresh':loadRead(true);toast(T('正在更新…','Updating…'));return true;
  case 'lifeOpen':openApp(LIFE_URL,T('321生命操練','321 Life Practice'));return true;
  case 'lifeRefresh':loadLife(true);toast(T('正在更新…','Updating…'));return true;
- case 'acctOpen':if(ACC)ACC.open({lang:L,onChange:acctChanged});return true;
+ case 'acctOpen':if(ACC)ACC.open({lang:(NEW[L]?'en':L),onChange:acctChanged});return true;
  case 'cloudNow':toast(T('正在同步…','Syncing…'));acctPush(function(err){toast(err?cloudErr(err):T('已同步到 321 帳號','Synced'));});ACC.syncProfile();loadPub(true);loadLife(true);loadRead(true);return true;
  case 'restoreYes':applyRestore(ui.restore);return true;
  case 'restoreNo':ui.restore=null;ui.restoreCloud=null;render();return true;
@@ -1662,7 +1695,7 @@ function plusAct(act,id,el,e){
  case 'lockNow':showLock();return true;
  case 'pin':pinKey(id);return true;
  case 'onbAgain':ui.onb=1;ui.obSel=null;showOnb();return true;
- case 'obLang':var on=$('ob_n');if(on)S.name=on.value;L=id;try{localStorage.setItem(LKEY,L);}catch(err){}render();paintOnb();return true;
+ case 'obLang':var on=$('ob_n');if(on)S.name=on.value;try{localStorage.setItem(LKEY,id);}catch(err){}loadDict(id,function(){L=id;render();paintOnb();});return true;
  case 'obHab':ui.obSel[id]=ui.obSel[id]?0:1;paintOnb();return true;
  case 'obEx':ui.obEx=id;paintOnb();return true;
  case 'obBack':ui.onb--;paintOnb();return true;
@@ -1741,21 +1774,21 @@ function loadRead(force){
  })(list[i][0],list[i][1]);
 }
 function readDays(arr,n){var c=0,from=addDays(ds(),-(n-1));if(!arr)return 0;for(var i=0;i<arr.length;i++)if(arr[i]>=from)c++;return c;}
-function nm3(o){if(!o)return '';return L==='en'?(o.en||o.zh):(L==='zs'?(o.zs||zs(o.zh||'')):(o.zh||''));}
+function nm3(o){if(!o)return '';return (L==='en'||NEW[L])?(o.en||o.zh):(L==='zs'?(o.zs||zs(o.zh||'')):(o.zh||''));}
 function readCard(){
  var c=RP.chendu,b=RP.bible,h='<section class="card" style="'+cvars('god')+'">'+st('book',T('讀經與晨讀','Bible reading & Morning Reading'),T('晨讀321・321互動聖經','Morning Reading 321 · Interactive Bible'));
  h+='<div class="rgrid">';
  h+='<div class="rbox"><div class="rhd">'+T('晨讀321','Morning Reading 321')+'</div>';
  if(c){var pc=c.total?Math.round(c.read/c.total*100):0;
   h+='<div class="rbig">'+c.read+'<small> / '+c.total+T(' 課',' lessons')+'</small></div><div class="gbar" style="'+cvars('god')+'"><i><em style="width:'+pc+'%"></em></i><span>'+pc+'%</span></div>'+
-  '<div class="meta"><span class="chip gold">'+T('連續 '+c.streak+' 天',c.streak+'-day streak')+'</span>'+(c.best?'<span>'+T('最長 '+c.best+' 天','best '+c.best)+'</span>':'')+'</div>'+
-  (c.last?'<div class="meta">'+T('最近：第 '+esc(c.last.no)+' 課 ','Last: lesson '+esc(c.last.no)+' ')+esc(c.last.title)+'</div>':'');}
+  '<div class="meta"><span class="chip gold">'+T2('連續 {0} 天',c.streak+'-day streak',[c.streak])+'</span>'+(c.best?'<span>'+T2('最長 {0} 天','best '+c.best,[c.best])+'</span>':'')+'</div>'+
+  (c.last?'<div class="meta">'+T2('最近：第 {0} 課 ','Last: lesson '+esc(c.last.no)+' ',[esc(c.last.no)])+esc(c.last.title)+'</div>':'');}
  else h+='<p class="empty">'+T('在晨讀321用同一組 321 帳號登入就會顯示。','Sign in to Morning Reading 321 with the same account.')+'</p>';
  h+='<button class="btn ghost sm" data-act="readOpen" data-id="chendu">'+T('開啟晨讀321','Open Morning Reading')+'</button></div>';
  h+='<div class="rbox"><div class="rhd">'+T('321互動聖經','Interactive Bible')+'</div>';
  if(b){var pb=Math.round(b.chapters/1189*1000)/10;
   h+='<div class="rbig">'+b.chapters+'<small> / 1189'+T(' 章',' ch')+'</small></div><div class="gbar" style="'+cvars('god')+'"><i><em style="width:'+Math.min(100,pb)+'%"></em></i><span>'+pb+'%</span></div>'+
-  '<div class="meta"><span class="chip gold">'+T('近 7 天讀了 '+readDays(b.days,7)+' 天',readDays(b.days,7)+' of last 7 days')+'</span></div>'+
+  '<div class="meta"><span class="chip gold">'+T2('近 7 天讀了 {0} 天',readDays(b.days,7)+' of last 7 days',[readDays(b.days,7)])+'</span></div>'+
   (b.last?'<div class="meta">'+T('最近：','Last: ')+esc(nm3(b.last))+' '+b.last.ch+T(' 章','')+'</div>':'')+
   (b.plan?'<div class="meta">'+T('計畫：','Plan: ')+esc(nm3(b.plan.name))+(b.plan.total?' '+b.plan.done+'/'+b.plan.total:'')+'</div>':'');}
  else h+='<p class="empty">'+T('在互動聖經用同一組 321 帳號登入就會顯示。','Sign in to the Interactive Bible with the same account.')+'</p>';
@@ -1785,4 +1818,6 @@ felLoad();
 if(acctOn()){ACC.syncProfile(function(e,n){if(n&&view==='today')render();});loadPub(false);loadLife(false);loadRead(false);}
 updInit();
 (function(){var seen='';try{seen=localStorage.getItem(SKEY)||'';}catch(e){}if(!S.onb)showOnb();else if(seen!==ds())showSplash();if(lockOn())showLock();})();
+}
+loadDict(L,start);
 })();

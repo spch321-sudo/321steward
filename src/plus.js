@@ -6,7 +6,7 @@ function seed(){
  var t=ds(),m=t.slice(0,8);
  function h(a,si,ti){return {id:uid(),area:a,si:si,title:T(ti[0],ti[1]),log:{},per:7};}
  function k(a,si,ti,dd,p){return {id:uid(),area:a,si:si,title:T(ti[0],ti[1]),due:addDays(t,dd),pri:p,done:false,ex:true};}
- return {v:3,created:t,onb:0,name:L==='en'?'':'主耀',cals:[],vision:'',goals:[],prayers:[],fruit:{},mrev:{},cur:L==='zs'?'CNY':(L==='en'?'USD':'TWD'),budget:{},aiJ:true,
+ return {v:3,created:t,onb:0,name:(L==='en'||NEW[L])?'':'主耀',cals:[],vision:'',goals:[],prayers:[],fruit:{},mrev:{},cur:{zs:'CNY',en:'USD',ko:'KRW',ja:'JPY',id:'IDR',ceb:'PHP'}[L]||'TWD',budget:{},aiJ:true,
   home:{order:['verse','top3','sched','habits','due','more','rings','care','evening','fel'],hide:{}},
   rem:[{k:'dawn',t:'05:50'},{k:'bless',t:'12:00'},{k:'eve',t:'21:30'}],
   habits:[h('god',0,['晨讀321','Morning reading 321']),h('god',1,['安靜禱告 15 分鐘','Quiet prayer, 15 min']),h('self',0,['運動 30 分鐘','Exercise, 30 min']),h('self',0,['11 點前就寢','In bed by 11 pm']),h('people',2,['920：祝福一個人','920: bless one person']),h('work',1,['記帳','Record expenses'])],
@@ -126,7 +126,7 @@ function streak(h){
 function habitRow(h,withDots){
  var t=ds(),a=area(h.area),dots='',per=h.per||7,sk=streak(h),chips='';
  if(per<7)chips+='<span class="chip c" style="'+cvars(h.area)+'">'+T('本週 ','This week ')+weekDone(h,weekKey(t))+'/'+per+'</span>';
- if(sk>=2)chips+='<span class="chip gold">'+(per<7?T('連續 '+sk+' 週',sk+'-week streak'):T('連續 '+sk+' 天',sk+'-day streak'))+'</span>';
+ if(sk>=2)chips+='<span class="chip gold">'+(per<7?T2('連續 {0} 週',sk+'-week streak',[sk]):T2('連續 {0} 天',sk+'-day streak',[sk]))+'</span>';
  if(withDots){dots='<div class="dots" style="'+cvars(h.area)+'" title="'+T('最近七天','Last 7 days')+'">';for(var j=6;j>=0;j--){dots+='<i class="dot'+(h.log[addDays(t,-j)]?' on':'')+(j===0?' td':'')+'"></i>';}dots+='</div>';}
  var r='<div class="row">'+chk(h.log[t],'hab',h.id,T('今天完成：','Done today: ')+h.title,h.area)+
  '<div class="grow"><button class="ttl tbtn" data-act="edit" data-id="h:'+h.id+'">'+esc(h.title)+'</button><div class="meta">'+
@@ -213,7 +213,7 @@ function goalRow(g){
 function goalsCard(k){
  var a=area(k),h='<section class="card" style="'+cvars(k)+'">'+st('star',T('年度目標','Goals this year'),T('把每天的操練連到神國的目的','Link daily practice to God\'s purpose'))+'<div class="list">',n=0,i;
  for(i=0;i<S.goals.length;i++){if(S.goals[i].area===k){h+=goalRow(S.goals[i]);n++;}}
- if(!n)h+='<p class="empty">'+T('寫下今年在「'+tr(a.n)+'」上，你相信神要你成就的一到三件事。','Write one to three things you believe God wants you to reach this year in “'+tr(a.n)+'”.')+'</p>';
+ if(!n)h+='<p class="empty">'+T2('寫下今年在「{0}」上，你相信神要你成就的一到三件事。','Write one to three things you believe God wants you to reach this year in “'+tr(a.n)+'”.',[tr(a.n)])+'</p>';
  h+='</div><div class="form"><input id="ng_t_'+k+'" class="full" placeholder="'+T('新的目標','New goal')+'" aria-label="'+T('目標','Goal')+'"><label class="f" for="ng_d_'+k+'">'+T('期限','Target date')+'<input id="ng_d_'+k+'" type="date" value="'+ds().slice(0,4)+'-12-31"></label><button class="btn" style="align-self:end" data-act="addGoal" data-id="'+k+'">'+T('加入目標','Add goal')+'</button></div></section>';
  return h;
 }
@@ -232,7 +232,7 @@ function prayerCard(){
  for(i=0;i<S.prayers.length;i++)(S.prayers[i].ans?ans:pend).push(S.prayers[i]);
  if(!pend.length)h+='<p class="empty">'+T('還沒有代禱事項。','No prayer requests yet.')+'</p>';
  for(i=0;i<pend.length;i++){var p=pend[i];
-  h+='<div class="row"><div class="grow"><div class="ttl">'+esc(p.t)+'</div><div class="meta">'+(p.who?'<span>'+esc(p.who)+'</span>':'')+'<span class="chip">'+T('禱告 '+(diff(p.d,t)+1)+' 天','Day '+(diff(p.d,t)+1))+'</span></div></div>'+
+  h+='<div class="row"><div class="grow"><div class="ttl">'+esc(p.t)+'</div><div class="meta">'+(p.who?'<span>'+esc(p.who)+'</span>':'')+'<span class="chip">'+T2('禱告 {0} 天','Day '+(diff(p.d,t)+1),[diff(p.d,t)+1])+'</span></div></div>'+
   '<button class="btn ghost sm" data-act="ansOpen" data-id="'+p.id+'">'+T('已應允','Answered')+'</button><button class="x del" data-act="delPrayer" data-id="'+p.id+'" aria-label="'+T('刪除','Delete')+'">×</button></div>';
   if(ui.ansFor===p.id)h+='<div class="form"><textarea id="ans_t" class="full" rows="3" placeholder="'+T('神怎樣應允？寫下這段見證','How did God answer? Write the testimony')+'"></textarea><div class="btns full"><button class="btn sm" data-act="ansSave" data-id="'+p.id+'">'+T('記下見證','Save testimony')+'</button><button class="btn ghost sm" data-act="ansCancel">'+T('取消','Cancel')+'</button></div></div>';}
  h+='</div><div class="form"><input id="pr_t" class="full" placeholder="'+T('代禱事項','Prayer request')+'" aria-label="'+T('代禱事項','Prayer request')+'"><input id="pr_w" placeholder="'+T('為誰（可空白）','For whom (optional)')+'" aria-label="'+T('為誰','For whom')+'"><button class="btn" data-act="addPrayer">'+T('加入','Add')+'</button></div>';
@@ -264,7 +264,7 @@ function peopleExtra(){
  if(!ps.length)h+='<p class="empty">'+T('加入你的 2：家人、屬靈同伴、慕道友。','Add your “2”: family, companions, seekers.')+'</p>';
  for(var i=0;i<ps.length;i++){var p=ps[i],nd=p.last?diff(p.last,t):null,lg=p.log&&p.log[0];
   h+='<div class="row"><div class="grow"><button class="ttl tbtn" style="font-weight:700" data-act="edit" data-id="p:'+p.id+'">'+esc(p.name)+'</button><div class="meta"><span class="chip c" style="'+cvars('people')+'">'+esc(tr(REL[p.ri]||REL[0]))+'</span>'+
-  (nd===null?'<span class="chip">'+T('尚未聯絡','Not contacted yet')+'</span>':nd===0?'<span class="chip">'+T('今天聯絡過','Contacted today')+'</span>':'<span class="chip'+(nd>=14?' warn':'')+'">'+T(nd+' 天前',nd+' days ago')+'</span>')+bdaySoon(p)+exChip(p)+'</div>'+
+  (nd===null?'<span class="chip">'+T('尚未聯絡','Not contacted yet')+'</span>':nd===0?'<span class="chip">'+T('今天聯絡過','Contacted today')+'</span>':'<span class="chip'+(nd>=14?' warn':'')+'">'+T2('{0} 天前',nd+' days ago',[nd])+'</span>')+bdaySoon(p)+exChip(p)+'</div>'+
   (p.pray?'<div class="meta">'+T('代禱：','Pray for: ')+esc(p.pray)+'</div>':'')+(p.next?'<div class="meta">'+T('下一步：','Next: ')+esc(p.next)+'</div>':'')+
   (lg?'<div class="meta">'+esc(lg.d.slice(5))+'・'+esc(lg.n)+'</div>':'')+'</div>'+
   '<button class="btn ghost sm" data-act="contact" data-id="'+p.id+'">'+T('已聯絡','Contacted')+'</button><button class="x del" data-act="delPerson" data-id="'+p.id+'" aria-label="'+T('刪除','Delete')+'">×</button></div>';
@@ -276,7 +276,7 @@ function peopleExtra(){
 }
 
 /* ---------- 財務：幣別、預算、年度奉獻 ---------- */
-var CURS=[['TWD','NT$'],['MYR','RM'],['SGD','S$'],['NZD','NZ$'],['CNY','¥'],['HKD','HK$'],['USD','US$']];
+var CURS=[['TWD','NT$'],['MYR','RM'],['SGD','S$'],['NZD','NZ$'],['CNY','¥'],['HKD','HK$'],['USD','US$'],['KRW','₩'],['JPY','JP¥'],['IDR','Rp'],['PHP','₱']];
 function curSym(){for(var i=0;i<CURS.length;i++)if(CURS[i][0]===S.cur)return CURS[i][1];return '';}
 function money(n){return curSym()+' '+fmt(n);}
 function moneyExtra(){
@@ -285,7 +285,7 @@ function moneyExtra(){
   if(m.date.slice(0,4)===yr){if(isIn(m.cat))yInc+=m.amt;else if(m.cat==='give'){yGive+=m.amt;mg[+m.date.slice(5,7)-1]+=m.amt;}}
   if(m.date.slice(0,7)!==mo)continue;list.push(m);if(isIn(m.cat))inc+=m.amt;else{out+=m.amt;byCat[m.cat]=(byCat[m.cat]||0)+m.amt;if(m.cat==='give')give+=m.amt;}}
  list.sort(function(a,b){return a.date<b.date?1:-1;});
- var h='<section class="card" style="'+cvars('work')+'">'+st('coin',T('本月財務','This month'),T((+mo.slice(5))+' 月・忠心管理神所託付的','Faithful with what God entrusts'))+'<div class="figs">'+
+ var h='<section class="card" style="'+cvars('work')+'">'+st('coin',T('本月財務','This month'),T2('{0} 月・忠心管理神所託付的','Faithful with what God entrusts',[+mo.slice(5)]))+'<div class="figs">'+
  '<div class="fig in"><span>'+T('收入','Income')+'</span><b>'+money(inc)+'</b></div><div class="fig out"><span>'+T('支出','Spending')+'</span><b>'+money(out)+'</b></div><div class="fig"><span>'+T('結餘','Balance')+'</span><b>'+money(inc-out)+'</b></div></div>'+
  '<div class="giving"><span>'+T('奉獻 ','Giving ')+money(give)+'</span><i><em style="width:'+(inc?Math.min(100,Math.round(give/inc*100)):0)+'%"></em></i><b>'+(inc?Math.round(give/inc*100)+'%':'—')+'</b></div>';
  h+='<details class="fd"'+(ui.budEdit?' open':'')+'><summary>'+ic('chart',17)+T('各類支出與預算','Spending and budget')+'</summary><div class="bars">';
@@ -295,7 +295,7 @@ function moneyExtra(){
   (ui.budEdit?'<input type="number" inputmode="decimal" min="0" id="bud_'+c+'" data-bind="bud" data-id="'+c+'" value="'+(bg||'')+'" placeholder="'+T('每月預算','Monthly budget')+'">':'')+'</div>';}
  h+='</div><div class="btns"><button class="btn ghost sm" data-act="budEdit">'+(ui.budEdit?T('完成','Done'):T('設定預算','Set budgets'))+'</button></div></details>';
  var mx=1;for(i=0;i<12;i++)if(mg[i]>mx)mx=mg[i];
- h+='<details class="fd"><summary>'+ic('heart',17)+T(yr+' 年奉獻',yr+' giving')+'<small>'+money(yGive)+(yInc?T('・佔收入 ',' · ')+Math.round(yGive/yInc*100)+'%':'')+'</small></summary><div class="ybars">';
+ h+='<details class="fd"><summary>'+ic('heart',17)+T2('{0} 年奉獻',yr+' giving',[yr])+'<small>'+money(yGive)+(yInc?T('・佔收入 ',' · ')+Math.round(yGive/yInc*100)+'%':'')+'</small></summary><div class="ybars">';
  for(i=0;i<12;i++)h+='<div><i style="height:'+Math.round(mg[i]/mx*60)+'px"></i><span>'+(i+1)+'</span></div>';
  h+='</div></details><div class="list">';
  if(!list.length)h+='<p class="empty">'+T('本月還沒有紀錄。','No entries this month.')+'</p>';
@@ -347,7 +347,7 @@ function homePart(k){
   return '<section class="versecard"><span class="vlabel">'+ic('book',18)+T('今日經文','Today\'s verse')+'</span><blockquote class="verse">'+esc(vt(v[0]))+'</blockquote><p class="ref">'+T(v[1],v[2])+'</p><div class="btns">'+spkBtn('vtoday',vt(v[0])+(L==='en'?' ':'。')+refSay(T(v[1],v[2])),T('今日經文','Today\'s verse'))+'<button class="btn ghost sm" data-act="vcard" data-id="'+v[0]+'">'+ic('image',16)+T('經文美圖','Verse card')+'</button><button class="btn ghost sm" data-act="vshare" data-id="'+v[0]+'">'+ic('share',16)+T('分享','Share')+'</button></div></section>';}
  if(k==='top3'){var t3=S.top3[t]||[{t:'',d:0},{t:'',d:0},{t:'',d:0}];
   h='<section class="card">'+st('list',T('今日三件要事','Three priorities today'),S.vision?T('異象：','Vision: ')+esc(S.vision.length>40?S.vision.slice(0,40)+'…':S.vision):T('先求祂的國，再排我的事','Seek His kingdom first'))+'<div class="list">';
-  for(i=0;i<3;i++){var lb=T('第'+cn[i]+'件要事','Priority '+(i+1));h+='<div class="row">'+chk(t3[i].d,'t3',i,lb)+'<input id="t3_'+i+'" data-bind="t3" data-id="'+i+'" value="'+esc(t3[i].t)+'" placeholder="'+lb+'" aria-label="'+lb+'"></div>';}
+  for(i=0;i<3;i++){var lb=T2('第{0}件要事','Priority '+(i+1),[cn[i]],[i+1]);h+='<div class="row">'+chk(t3[i].d,'t3',i,lb)+'<input id="t3_'+i+'" data-bind="t3" data-id="'+i+'" value="'+esc(t3[i].t)+'" placeholder="'+lb+'" aria-label="'+lb+'"></div>';}
   var sug=[];for(i=0;i<S.tasks.length&&sug.length<4;i++){var tk=S.tasks[i];if(!tk.done&&tk.gid&&(!tk.due||tk.due<=addDays(t,7)))sug.push(tk);}
   if(sug.length){h+='<div class="fu"><span class="meta">'+T('從目標挑：','From goals:')+'</span>';for(i=0;i<sug.length;i++)h+='<button class="chip-btn" data-act="pickTop" data-id="'+sug[i].id+'">'+esc(sug[i].title)+'</button>';h+='</div>';}
   return h+'</div></section>';}
@@ -365,7 +365,7 @@ function homePart(k){
  if(k==='care'){var ps=peopleSorted();h='<section class="card" style="'+cvars('people')+'">'+st('heart',T('920 今日祝福','920: bless someone today'),T('每個與我有關係的人，都是我的 2','Everyone in my life is my “2”'));
   if(!ps.length)return h+'<p class="empty">'+T('到「人」頁加入關懷名單，管家每天提醒你祝福一個人。','Add people on the Others page and the Steward will remind you to bless one each day.')+'</p></section>';
   var p0=ps[0],nd=p0.last?diff(p0.last,t):null;
-  return h+'<div class="row" style="border:0"><div class="grow"><div class="ttl" style="font-size:19px;font-weight:700">'+esc(p0.name)+'</div><div class="meta"><span class="chip c" style="'+cvars('people')+'">'+esc(tr(REL[p0.ri]||REL[0]))+'</span>'+(nd===null?'<span class="chip">'+T('尚未聯絡','Not contacted yet')+'</span>':'<span class="chip'+(nd>=14?' warn':'')+'">'+T(nd+' 天沒聯絡',nd+' days since contact')+'</span>')+bdaySoon(p0)+exChip(p0)+'</div>'+
+  return h+'<div class="row" style="border:0"><div class="grow"><div class="ttl" style="font-size:19px;font-weight:700">'+esc(p0.name)+'</div><div class="meta"><span class="chip c" style="'+cvars('people')+'">'+esc(tr(REL[p0.ri]||REL[0]))+'</span>'+(nd===null?'<span class="chip">'+T('尚未聯絡','Not contacted yet')+'</span>':'<span class="chip'+(nd>=14?' warn':'')+'">'+T2('{0} 天沒聯絡',nd+' days since contact',[nd])+'</span>')+bdaySoon(p0)+exChip(p0)+'</div>'+
   (p0.pray?'<div class="meta">'+T('代禱：','Pray for: ')+esc(p0.pray)+'</div>':'')+(p0.next?'<div class="meta">'+T('下一步：','Next: ')+esc(p0.next)+'</div>':'')+'</div><button class="btn sm" data-act="contact" data-id="'+p0.id+'">'+T('已聯絡','Contacted')+'</button></div>'+
   (ui.logFor===p0.id?'<div class="form"><input id="cl_n" class="full" placeholder="'+T('這次聊了什麼？（可空白）','What did you talk about? (optional)')+'"><input id="cl_x" class="full" value="'+esc(p0.next||'')+'" placeholder="'+T('下一步','Next step')+'"><div class="btns full"><button class="btn sm" data-act="logSave" data-id="'+p0.id+'">'+T('記下來','Save')+'</button><button class="btn ghost sm" data-act="logCancel">'+T('略過','Skip')+'</button></div></div>':'')+'</section>';}
  if(k==='evening')return '<section class="card">'+st('moon',T('晚間省察','Evening reflection'),T('凡事謝恩，把榮耀歸給耶穌','Give thanks in everything'))+jText('thanks',T('今天感恩的事','What I thank God for today'),T('今天神在哪裡施恩給我？','Where did God show me grace today?'))+'</section>';
@@ -450,12 +450,13 @@ function shareSummary(){
 /* ---------- 小智：週、月、年回顧 ---------- */
 function rangeOf(mode){
  var t=ds();
- if(mode==='m'){var f=t.slice(0,8)+'01',p=pd(f);return {key:'M'+t.slice(0,7),from:f,to:ds(new Date(p.getFullYear(),p.getMonth()+1,0)),today:t,label:T((+t.slice(5,7))+' 月',t.slice(0,7))};}
- if(mode==='y')return {key:'Y'+t.slice(0,4),from:t.slice(0,4)+'-01-01',to:t.slice(0,4)+'-12-31',today:t,label:T(t.slice(0,4)+' 年',t.slice(0,4))};
- var wk=weekKey(t);return {key:wk,from:wk,to:addDays(wk,6),today:t,label:T(md(wk)+' 起這週','Week of '+md(wk))};
+ if(mode==='m'){var f=t.slice(0,8)+'01',p=pd(f);return {key:'M'+t.slice(0,7),from:f,to:ds(new Date(p.getFullYear(),p.getMonth()+1,0)),today:t,label:T2('{0} 月',t.slice(0,7),[+t.slice(5,7)])};}
+ if(mode==='y')return {key:'Y'+t.slice(0,4),from:t.slice(0,4)+'-01-01',to:t.slice(0,4)+'-12-31',today:t,label:T2('{0} 年',t.slice(0,4),[t.slice(0,4)])};
+ var wk=weekKey(t);return {key:wk,from:wk,to:addDays(wk,6),today:t,label:T2('{0} 起這週','Week of '+md(wk),[md(wk)])};
 }
 function aiHolder(){var r=rangeOf(ui.aiMode);if(ui.aiMode==='w'){if(!S.reviews[r.key])S.reviews[r.key]={};return S.reviews[r.key];}if(!S.mrev[r.key])S.mrev[r.key]={};return S.mrev[r.key];}
-function ctxFor(mode){
+function ctxFor(mode){var o=FE;if(NEW[L])FE=1;try{return ctxFor0(mode);}finally{FE=o;}}
+function ctxFor0(mode){
  var r=rangeOf(mode),lines=[],i,j,d,a,end=r.today<r.to?r.today:r.to,lim=mode==='w'?40:mode==='m'?25:30;
  lines.push(T('範圍：','Period: ')+r.from+' ~ '+end);
  if(S.vision)lines.push(T('【我的異象】','[My vision] ')+S.vision);
@@ -491,7 +492,8 @@ function ctxFor(mode){
  return lines.join('\n');
 }
 function weekContext(){return ctxFor('w');}
-function aiIntro(mode){var M={w:['週檢討','weekly review'],m:['月回顧','monthly review'],y:['年度回顧','yearly review']}[mode];return T('以下是我在321管家的紀錄，請陪我做'+M[0]+'。\n\n','Here is my record in the 321 Steward. Please walk me through a '+M[1]+'.\n\n');}
+function aiIntro(mode){var o=FE;if(NEW[L])FE=1;try{return aiIntro0(mode);}finally{FE=o;}}
+function aiIntro0(mode){var M={w:['週檢討','weekly review'],m:['月回顧','monthly review'],y:['年度回顧','yearly review']}[mode];return T('以下是我在321管家的紀錄，請陪我做'+M[0]+'。\n\n','Here is my record in the 321 Steward. Please walk me through a '+M[1]+'.\n\n');}
 function aiStart(){
  var hd=aiHolder(),mode=ui.aiMode,msgs=[{role:'user',content:aiIntro(mode)+ctxFor(mode)}];
  hd.chat=msgs;ui.aiBusy=true;ui.aiErr='';ui.crisis=false;stopSpeak();save();render();
@@ -512,12 +514,12 @@ function aiCard(){
  for(i=0;i<MODES.length;i++)h+='<button data-act="aiMode" data-id="'+MODES[i][0]+'"'+(ui.aiMode===MODES[i][0]?' class="on"':'')+'>'+tr(MODES[i][1])+'</button>';
  h+='</div>';
  if(!chat.length){
-  h+='<p class="empty">'+T('小智會讀'+r.label+'的操練、事項、目標、禱告、九果和你寫的檢討，給你肯定、提醒和接下來的操練建議。關懷名單只送出人數，不送名字和聯絡資料。','Xiaozhi reads your practices, to-dos, goals, prayers, fruit and reviews for '+r.label+', then offers encouragement, honest correction and next steps. Only counts from your care list are sent.')+(S.aiJ?'':T('（目前設定為不分享筆記內容）',' (Journal notes are not shared.)'))+'</p>'+
+  h+='<p class="empty">'+T2('小智會讀{0}的操練、事項、目標、禱告、九果和你寫的檢討，給你肯定、提醒和接下來的操練建議。關懷名單只送出人數，不送名字和聯絡資料。','Xiaozhi reads your practices, to-dos, goals, prayers, fruit and reviews for '+r.label+', then offers encouragement, honest correction and next steps. Only counts from your care list are sent.',[r.label])+(S.aiJ?'':T('（目前設定為不分享筆記內容）',' (Journal notes are not shared.)'))+'</p>'+
   '<div class="btns"><button class="btn" data-act="aiStart"'+(ui.aiBusy?' disabled':'')+'>'+ic('spark',16)+T('請小智陪我回顧','Start with Xiaozhi')+'</button></div>';
  }else{
   h+='<div class="chat">';
   for(i=0;i<chat.length;i++){var m=chat[i];
-   if(i===0){h+='<div class="msg me"><small>'+T('已送出'+r.label+'的摘要','Sent the summary for '+r.label)+'</small></div>';continue;}
+   if(i===0){h+='<div class="msg me"><small>'+T2('已送出{0}的摘要','Sent the summary for '+r.label,[r.label])+'</small></div>';continue;}
    if(m.role!=='assistant'){h+='<div class="msg me">'+esc(m.content)+'</div>';continue;}
    var lg=msgLong(m.content),key='ai'+r.key+'_'+i;
    h+='<div class="msg ai'+(m.fold&&lg?' fold':'')+'" id="msg'+i+'"><div class="who">'+ic('spark',15)+T('小智','Xiaozhi')+'</div><div class="msg-body">'+mdHtml(m.content)+'</div>'+
@@ -525,7 +527,7 @@ function aiCard(){
     '<div class="msg-act">'+spkBtn(key,mdStrip(m.content),T('小智回顧','Review'))+
     '<button class="btn ghost sm" data-act="aiShare" data-id="'+i+'">'+ic('share',16)+T('分享','Share')+'</button>'+
     '<button class="btn ghost sm" data-act="aiImg" data-id="'+i+'">'+ic('image',16)+T('做成美圖','Card')+'</button></div></div>';
-   if(i===last&&m.ok&&!ui.aiBusy){var fu=FU[L==='en'?'en':'zh'];h+='<div class="fu">';for(var j=0;j<fu.length;j++)h+='<button class="chip-btn" data-act="aiFu" data-id="'+j+'">'+esc(T(fu[j][0],fu[j][0]))+'</button>';h+='</div>';}
+   if(i===last&&m.ok&&!ui.aiBusy){var fu=FU[L==='zh'||L==='zs'?'zh':'en'];h+='<div class="fu">';for(var j=0;j<fu.length;j++)h+='<button class="chip-btn" data-act="aiFu" data-id="'+j+'">'+esc(NEW[L]?T(FU.zh[j][0],FU.en[j][0]):T(fu[j][0],fu[j][0]))+'</button>';h+='</div>';}
   }
   if(ui.aiBusy)h+='<div class="msg ai"><p class="empty">'+(ui.aiCont?T('小智還在接著寫…','Xiaozhi is still writing…'):T('小智正在禱告思想……','Xiaozhi is thinking…'))+'</p></div>';
   h+='</div>';
@@ -583,7 +585,7 @@ function cloudPanel(){
 }
 function restoreConfirm(){
  if(!ui.restore)return '';var o=ui.restore,n=(o.tasks||[]).length,j=Object.keys(o.journal||{}).length;
- return '<div class="banner"><span>'+T('找到備份：'+n+' 個事項、'+j+' 天筆記。還原後會取代這支手機上目前的資料。','Backup found: '+n+' to-dos, '+j+' days of notes. Restoring replaces the data on this phone.')+'</span><button class="btn danger sm" data-act="restoreYes">'+T('確定還原','Restore')+'</button><button class="btn ghost sm" data-act="restoreNo">'+T('取消','Cancel')+'</button></div>';
+ return '<div class="banner"><span>'+T2('找到備份：{0} 個事項、{1} 天筆記。還原後會取代這支手機上目前的資料。','Backup found: '+n+' to-dos, '+j+' days of notes. Restoring replaces the data on this phone.',[n,j])+'</span><button class="btn danger sm" data-act="restoreYes">'+T('確定還原','Restore')+'</button><button class="btn ghost sm" data-act="restoreNo">'+T('取消','Cancel')+'</button></div>';
 }
 function vReview(){
  var r=weekRange(),wk=r.wk,h='',i,cur,subs,last,TABS2=[['rev',['回顧','Review']],['goal',['異象與目標','Vision & goals']],['set',['設定','Settings']]];
@@ -599,7 +601,7 @@ function vReview(){
  h+='</div></section>';
  var rv=S.reviews[wk]||{};
  function rt(f,label,ph){return '<label class="f" for="rv_'+f+'">'+label+'<textarea id="rv_'+f+'" data-bind="rv" data-f="'+f+'" placeholder="'+esc(ph)+'">'+esc(rv[f]||'')+'</textarea></label>';}
- h+='<section class="card">'+st('pen',T('本週檢討','My weekly review'),T(md(wk)+' 起這一週','Week of '+md(wk)))+
+ h+='<section class="card">'+st('pen',T('本週檢討','My weekly review'),T2('{0} 起這一週','Week of '+md(wk),[md(wk)]))+
  rt('rev',T('資訊與啟示','Information & revelation'),T('這週神透過經文、聚會、環境讓我看見什麼？','What did God show me this week?'))+
  rt('do',T('信服與實踐','Conviction & practice'),T('我真的相信、也行出來的是什麼？','What did I truly believe and live out?'))+
  rt('fix',T('檢討與修正','Review & correction'),T('哪裡又回到舊人有己？要怎麼修正？','Where did I slip back into the old self? How will I correct it?'))+
@@ -607,7 +609,7 @@ function vReview(){
  h+=aiCard();
  h+=shareCard();
  h+=fruitCard();
- h+='<section class="card">'+st('star',T('生命之輪','Life wheel'),(last?T('虛線是 '+last.date+' 的評估','Dashed line: '+last.date):T('1 分最弱，10 分最滿足','1 = weakest, 10 = most fulfilled')))+'<div id="radar">'+radar(cur,last?last.v:null)+'</div><div class="sliders">';
+ h+='<section class="card">'+st('star',T('生命之輪','Life wheel'),(last?T2('虛線是 {0} 的評估','Dashed line: '+last.date,[last.date]):T('1 分最弱，10 分最滿足','1 = weakest, 10 = most fulfilled')))+'<div id="radar">'+radar(cur,last?last.v:null)+'</div><div class="sliders">';
  for(i=0;i<subs.length;i++){h+='<label class="sl" for="w_'+i+'" style="'+cvars(subs[i].k)+'"><span>'+tr(area(subs[i].k).g)+'・'+esc(subs[i].n)+'</span><b id="wv_'+i+'">'+cur[i]+'</b><input id="w_'+i+'" type="range" min="1" max="10" step="1" value="'+cur[i]+'" data-bind="w" data-id="'+i+'"></label>';}
  h+='</div><div class="btns"><button class="btn" data-act="saveWheel">'+T('儲存今天的評估','Save today\'s assessment')+'</button></div></section>';
  return h;
@@ -687,7 +689,7 @@ function plusAct(act,id,el,e){
  case 'readRefresh':loadRead(true);toast(T('正在更新…','Updating…'));return true;
  case 'lifeOpen':openApp(LIFE_URL,T('321生命操練','321 Life Practice'));return true;
  case 'lifeRefresh':loadLife(true);toast(T('正在更新…','Updating…'));return true;
- case 'acctOpen':if(ACC)ACC.open({lang:L,onChange:acctChanged});return true;
+ case 'acctOpen':if(ACC)ACC.open({lang:(NEW[L]?'en':L),onChange:acctChanged});return true;
  case 'cloudNow':toast(T('正在同步…','Syncing…'));acctPush(function(err){toast(err?cloudErr(err):T('已同步到 321 帳號','Synced'));});ACC.syncProfile();loadPub(true);loadLife(true);loadRead(true);return true;
  case 'restoreYes':applyRestore(ui.restore);return true;
  case 'restoreNo':ui.restore=null;ui.restoreCloud=null;render();return true;
@@ -701,7 +703,7 @@ function plusAct(act,id,el,e){
  case 'lockNow':showLock();return true;
  case 'pin':pinKey(id);return true;
  case 'onbAgain':ui.onb=1;ui.obSel=null;showOnb();return true;
- case 'obLang':var on=$('ob_n');if(on)S.name=on.value;L=id;try{localStorage.setItem(LKEY,L);}catch(err){}render();paintOnb();return true;
+ case 'obLang':var on=$('ob_n');if(on)S.name=on.value;try{localStorage.setItem(LKEY,id);}catch(err){}loadDict(id,function(){L=id;render();paintOnb();});return true;
  case 'obHab':ui.obSel[id]=ui.obSel[id]?0:1;paintOnb();return true;
  case 'obEx':ui.obEx=id;paintOnb();return true;
  case 'obBack':ui.onb--;paintOnb();return true;
@@ -780,21 +782,21 @@ function loadRead(force){
  })(list[i][0],list[i][1]);
 }
 function readDays(arr,n){var c=0,from=addDays(ds(),-(n-1));if(!arr)return 0;for(var i=0;i<arr.length;i++)if(arr[i]>=from)c++;return c;}
-function nm3(o){if(!o)return '';return L==='en'?(o.en||o.zh):(L==='zs'?(o.zs||zs(o.zh||'')):(o.zh||''));}
+function nm3(o){if(!o)return '';return (L==='en'||NEW[L])?(o.en||o.zh):(L==='zs'?(o.zs||zs(o.zh||'')):(o.zh||''));}
 function readCard(){
  var c=RP.chendu,b=RP.bible,h='<section class="card" style="'+cvars('god')+'">'+st('book',T('讀經與晨讀','Bible reading & Morning Reading'),T('晨讀321・321互動聖經','Morning Reading 321 · Interactive Bible'));
  h+='<div class="rgrid">';
  h+='<div class="rbox"><div class="rhd">'+T('晨讀321','Morning Reading 321')+'</div>';
  if(c){var pc=c.total?Math.round(c.read/c.total*100):0;
   h+='<div class="rbig">'+c.read+'<small> / '+c.total+T(' 課',' lessons')+'</small></div><div class="gbar" style="'+cvars('god')+'"><i><em style="width:'+pc+'%"></em></i><span>'+pc+'%</span></div>'+
-  '<div class="meta"><span class="chip gold">'+T('連續 '+c.streak+' 天',c.streak+'-day streak')+'</span>'+(c.best?'<span>'+T('最長 '+c.best+' 天','best '+c.best)+'</span>':'')+'</div>'+
-  (c.last?'<div class="meta">'+T('最近：第 '+esc(c.last.no)+' 課 ','Last: lesson '+esc(c.last.no)+' ')+esc(c.last.title)+'</div>':'');}
+  '<div class="meta"><span class="chip gold">'+T2('連續 {0} 天',c.streak+'-day streak',[c.streak])+'</span>'+(c.best?'<span>'+T2('最長 {0} 天','best '+c.best,[c.best])+'</span>':'')+'</div>'+
+  (c.last?'<div class="meta">'+T2('最近：第 {0} 課 ','Last: lesson '+esc(c.last.no)+' ',[esc(c.last.no)])+esc(c.last.title)+'</div>':'');}
  else h+='<p class="empty">'+T('在晨讀321用同一組 321 帳號登入就會顯示。','Sign in to Morning Reading 321 with the same account.')+'</p>';
  h+='<button class="btn ghost sm" data-act="readOpen" data-id="chendu">'+T('開啟晨讀321','Open Morning Reading')+'</button></div>';
  h+='<div class="rbox"><div class="rhd">'+T('321互動聖經','Interactive Bible')+'</div>';
  if(b){var pb=Math.round(b.chapters/1189*1000)/10;
   h+='<div class="rbig">'+b.chapters+'<small> / 1189'+T(' 章',' ch')+'</small></div><div class="gbar" style="'+cvars('god')+'"><i><em style="width:'+Math.min(100,pb)+'%"></em></i><span>'+pb+'%</span></div>'+
-  '<div class="meta"><span class="chip gold">'+T('近 7 天讀了 '+readDays(b.days,7)+' 天',readDays(b.days,7)+' of last 7 days')+'</span></div>'+
+  '<div class="meta"><span class="chip gold">'+T2('近 7 天讀了 {0} 天',readDays(b.days,7)+' of last 7 days',[readDays(b.days,7)])+'</span></div>'+
   (b.last?'<div class="meta">'+T('最近：','Last: ')+esc(nm3(b.last))+' '+b.last.ch+T(' 章','')+'</div>':'')+
   (b.plan?'<div class="meta">'+T('計畫：','Plan: ')+esc(nm3(b.plan.name))+(b.plan.total?' '+b.plan.done+'/'+b.plan.total:'')+'</div>':'');}
  else h+='<p class="empty">'+T('在互動聖經用同一組 321 帳號登入就會顯示。','Sign in to the Interactive Bible with the same account.')+'</p>';

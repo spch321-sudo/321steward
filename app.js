@@ -16,7 +16,7 @@ function tr(a){return T(a[0],a[1]);}
 function fmtP(s,a){return String(s).replace(/\{(\d+)\}/g,function(m,i){return a[+i]==null?'':a[+i];});}
 /* T2：動態字串。zh 內以 {0}{1} 為佔位；a 為參數陣列；en 為已組好的英文；b 為其他語言用的參數（預設同 a） */
 function T2(zh,en,a,b){if(NEW[L]){if(FE)return en;return (D&&D.hasOwnProperty(zh))?fmtP(D[zh],b||a):en;}if(L==='en')return en;return T(fmtP(zh,a),'');}
-function loadDict(l,cb){if(!NEW[l]){D=null;cb();return;}var w=window.__I18N&&window.__I18N[l];if(w){D=w;cb();return;}var sc=document.createElement('script');sc.src='i18n-'+l+'.js?v=v2026.1127.1156';sc.onload=function(){D=(window.__I18N&&window.__I18N[l])||{};cb();};sc.onerror=function(){D={};cb();};(document.head||document.documentElement).appendChild(sc);}
+function loadDict(l,cb){if(!NEW[l]){D=null;cb();return;}var w=window.__I18N&&window.__I18N[l];if(w){D=w;cb();return;}var sc=document.createElement('script');sc.src='i18n-'+l+'.js?v=v2026.1127.1156-st1205';sc.onload=function(){D=(window.__I18N&&window.__I18N[l])||{};cb();};sc.onerror=function(){D={};cb();};(document.head||document.documentElement).appendChild(sc);}
 function start(){
 
 var PLANNER_URL='https://spch321-sudo.github.io/321planner/';
@@ -301,6 +301,56 @@ function aiOne(msgs,cb){
  function retry(why){tries++;if(tries<3)setTimeout(go,tries*900);else cb(why);}
  go();
 }
+/* ---------- 小智回顧：逐字顯示（串流，-st1205）：Worker 回 text/event-stream 就邊收邊畫；回 JSON 就照舊一次顯示 ---------- */
+var AI_STREAM_OK=typeof ReadableStream==='function'&&typeof TextDecoder==='function'&&typeof Response!=='undefined'&&'body' in Response.prototype&&!!window.AbortController&&!!window.fetch;
+function aiReadSSE(res,onDelta,idleMs,ac){
+ var rd=res.body.getReader(),dec=new TextDecoder('utf-8'),buf='',out='',stop='',err='',cut=false,idle=0;
+ function arm(){clearTimeout(idle);idle=setTimeout(function(){try{ac.abort();}catch(e){}},idleMs);}
+ function eat(blk){blk.split(/\r?\n/).forEach(function(line){
+  if(line.indexOf('data:')!==0)return;
+  var j;try{j=JSON.parse(line.slice(5).trim());}catch(e){return;}if(!j)return;
+  if(j.type==='content_block_delta'&&j.delta&&j.delta.type==='text_delta'&&j.delta.text){out+=j.delta.text;if(onDelta)onDelta(out);}
+  else if(j.type==='message_delta'&&j.delta&&j.delta.stop_reason)stop=j.delta.stop_reason;
+  else if(j.type==='error')err=(j.error&&j.error.message)||'stream error';
+ });}
+ arm();
+ function pump(){return rd.read().then(function(x){
+  if(x.done)return;arm();buf+=dec.decode(x.value,{stream:true});
+  var k;while((k=buf.search(/\r?\n\r?\n/))>=0){var blk=buf.slice(0,k);buf=buf.slice(k).replace(/^\r?\n\r?\n/,'');eat(blk);}
+  return pump();
+ });}
+ return pump().then(function(){if(buf.trim())eat(buf);},function(){cut=true;}).then(function(){clearTimeout(idle);return {out:out,stop:stop,err:err,cut:cut};});
+}
+/* 與 aiOne 同樣的回呼 cb(err,out,stop)；串流失敗或空串流時改用原本的 aiOne（含重試） */
+function aiOneS(msgs,cb,onDelta){
+ if(!onDelta||!AI_STREAM_OK){aiOne(msgs,cb);return;}
+ var ac=new AbortController(),tm=setTimeout(function(){try{ac.abort();}catch(e){}},70000),fin=false;
+ function fb(){if(fin)return;fin=true;clearTimeout(tm);aiOne(msgs,cb);}
+ function ok(out,stop){if(fin)return;fin=true;clearTimeout(tm);cb(null,out,stop);}
+ fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({system:aiSystem(),messages:msgs,max_tokens:1400,stream:true})}).then(function(res){
+  var ct=(res.headers&&res.headers.get&&res.headers.get('content-type'))||'';
+  if(res.ok&&/text\/event-stream/i.test(ct)&&res.body&&res.body.getReader){
+   clearTimeout(tm);
+   return aiReadSSE(res,onDelta,30000,ac).then(function(g){if(!g.out){fb();return;}ok(g.out,(g.cut||g.err)?'max_tokens':(g.stop||''));});
+  }
+  if(!res.ok){fb();return;}
+  return res.json().then(function(d){
+   var out='',stop='';
+   try{stop=d.stop_reason||(d.choices&&d.choices[0]&&d.choices[0].finish_reason)||'';if(d&&d.content&&d.content.length){for(var i=0;i<d.content.length;i++)out+=d.content[i].text||'';}else if(d)out=d.reply||d.text||d.message||'';}catch(e){}
+   if(out)ok(out,stop);else fb();
+  });
+ })['catch'](fb);
+}
+/* 第一個字到才整頁重畫一次（「小智正在思考」換成回答），之後只更新這一則的內文，約每 100 毫秒一次 */
+var AIL={timer:0};
+function aiLive(txt){
+ ui.aiLive=txt;
+ if(!ui.aiLiveShown){ui.aiLiveShown=true;ui.aiCont=false;render();setTimeout(function(){var e=$('aiLive');if(e&&e.scrollIntoView){try{e.scrollIntoView({block:'start'});}catch(x){}}},80);return;}
+ if(AIL.timer)return;
+ AIL.timer=setTimeout(function(){AIL.timer=0;var e=$('aiLiveBody');if(e)e.innerHTML=mdHtml(ui.aiLive);},100);
+}
+function aiLiveEnd(){clearTimeout(AIL.timer);AIL.timer=0;ui.aiKeep=ui.aiLiveShown?(window.pageYOffset||0):null;ui.aiLive='';ui.aiLiveShown=false;}
+function aiDone(){render();if(ui.aiKeep!=null){try{window.scrollTo(0,ui.aiKeep);}catch(e){}ui.aiKeep=null;}}
 function aiTrunc(text,stop){
  if(stop==='max_tokens'||stop==='length')return 'sure';
  if(!stop&&text.length>600&&!/[。！？.!?」”）)\]*]\s*$/.test(text))return 'guess';
@@ -315,14 +365,14 @@ function aiJoin(a,b){
 }
 function aiCall(msgs,cb){
  var acc='',rounds=0;
- function step(m){aiOne(m,function(err,out,stop){
+ function step(m){var base=acc;aiOneS(m,function(err,out,stop){
   if(err){if(acc)cb(null,acc);else cb(err);return;}
   acc=acc?aiJoin(acc,out):out.replace(/^\s+|\s+$/g,'');
   var tr2=aiTrunc(acc,stop);rounds++;
-  if(tr2&&rounds<(tr2==='sure'?5:2)){ui.aiCont=true;render();
+  if(tr2&&rounds<(tr2==='sure'?5:2)){if(ui.aiLiveShown)ui.aiLive=acc;else{ui.aiCont=true;render();}
    step(msgs.concat([{role:'assistant',content:acc},{role:'user',content:T('請從中斷的地方直接接著寫完，不要重複已經寫過的內容。','Please continue exactly where you stopped, without repeating anything.')}]));}
   else{ui.aiCont=false;cb(null,acc.replace(/\s+$/,''));}
- });}
+ },function(part){aiLive(base?aiJoin(base,part):part.replace(/^\s+/,''));});}
  step(msgs);
 }
 function mdHtml(s){
@@ -496,7 +546,7 @@ document.addEventListener('input',function(e){
 window.addEventListener('storage',function(e){if(e.key&&e.key.indexOf('p4_sched')===0&&view==='today')render();});
 
 /* ================= 321 App 共用功能（ES5）：字級、主題、朗讀、經文美圖、空中團契、自動更新、小智強化 ================= */
-var APPVER='v2026.1127.1156';
+var APPVER='v2026.1127.1156-st1205';
 var SETK='steward321.set',SET={font:0,theme:''};
 try{var _st=JSON.parse(localStorage.getItem(SETK)||'{}');if(_st){SET.font=+_st.font||0;SET.theme=_st.theme||'';}}catch(e){}
 function saveSet(){try{localStorage.setItem(SETK,JSON.stringify(SET));}catch(e){}}
@@ -1489,7 +1539,7 @@ function aiIntro0(mode){var M={w:['週檢討','weekly review'],m:['月回顧','m
 function aiStart(){
  var hd=aiHolder(),mode=ui.aiMode,msgs=[{role:'user',content:aiIntro(mode)+ctxFor(mode)}];
  hd.chat=msgs;ui.aiBusy=true;ui.aiErr='';ui.crisis=false;stopSpeak();save();render();
- aiCall(msgs,function(err,out){ui.aiBusy=false;if(err){ui.aiErr=err;}else{hd.chat.push({role:'assistant',content:out,ok:1});foldOld(hd.chat);save();}render();});
+ aiCall(msgs,function(err,out){ui.aiBusy=false;aiLiveEnd();if(err){ui.aiErr=err;}else{hd.chat.push({role:'assistant',content:out,ok:1});foldOld(hd.chat);save();}aiDone();});
 }
 function aiAsk(q){
  q=q||val('ai_q');var rv=aiHolder();if(!q||!rv.chat)return;
@@ -1497,7 +1547,7 @@ function aiAsk(q){
  rv.chat.push({role:'user',content:q});ui.aiBusy=true;ui.aiErr='';save();render();
  var msgs=[],i;for(i=0;i<rv.chat.length;i++)msgs.push({role:rv.chat[i].role,content:rv.chat[i].content});
  if(msgs.length>12)msgs=[msgs[0]].concat(msgs.slice(-11));if(msgs[1]&&msgs[1].role==='user')msgs.splice(1,1);
- aiCall(msgs,function(err,out){ui.aiBusy=false;if(err){ui.aiErr=err;rv.chat.pop();}else{rv.chat.push({role:'assistant',content:out,ok:1});foldOld(rv.chat);}save();render();});
+ aiCall(msgs,function(err,out){ui.aiBusy=false;aiLiveEnd();if(err){ui.aiErr=err;rv.chat.pop();}else{rv.chat.push({role:'assistant',content:out,ok:1});foldOld(rv.chat);}save();aiDone();});
 }
 function aiCard(){
  var r=rangeOf(ui.aiMode),rv=aiHolder(),chat=rv.chat||[],h,i,last=-1,MODES=[['w',['這週','Week']],['m',['這個月','Month']],['y',['今年','Year']]];
@@ -1521,7 +1571,7 @@ function aiCard(){
     '<button class="btn ghost sm" data-act="aiImg" data-id="'+i+'">'+ic('image',16)+T('做成美圖','Card')+'</button></div></div>';
    if(i===last&&m.ok&&!ui.aiBusy){var fu=FU[L==='zh'||L==='zs'?'zh':'en'];h+='<div class="fu">';for(var j=0;j<fu.length;j++)h+='<button class="chip-btn" data-act="aiFu" data-id="'+j+'">'+esc(NEW[L]?T(FU.zh[j][0],FU.en[j][0]):T(fu[j][0],fu[j][0]))+'</button>';h+='</div>';}
   }
-  if(ui.aiBusy)h+='<div class="msg ai"><p class="empty">'+(ui.aiCont?T('小智還在接著寫…','Xiaozhi is still writing…'):T('小智正在禱告思想……','Xiaozhi is thinking…'))+'</p></div>';
+  if(ui.aiBusy&&ui.aiLive)h+='<div class="msg ai" id="aiLive"><div class="who">'+ic('spark',15)+T('小智','Xiaozhi')+'</div><div class="msg-body" id="aiLiveBody">'+mdHtml(ui.aiLive)+'</div></div>';else if(ui.aiBusy)h+='<div class="msg ai"><p class="empty">'+(ui.aiCont?T('小智還在接著寫…','Xiaozhi is still writing…'):T('小智正在禱告思想……','Xiaozhi is thinking…'))+'</p></div>';
   h+='</div>';
   if(ui.crisis)h+=crisisCard();
   h+='<div class="inl"><input id="ai_q" class="grow" placeholder="'+T('追問小智','Ask a follow-up')+'" aria-label="'+T('追問','Follow-up')+'"><button class="btn sm" data-act="aiAsk"'+(ui.aiBusy?' disabled':'')+'>'+T('送出','Send')+'</button></div>'+

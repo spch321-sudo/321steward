@@ -301,6 +301,56 @@ function aiOne(msgs,cb){
  function retry(why){tries++;if(tries<3)setTimeout(go,tries*900);else cb(why);}
  go();
 }
+/* ---------- 小智回顧：逐字顯示（串流，-st1205）：Worker 回 text/event-stream 就邊收邊畫；回 JSON 就照舊一次顯示 ---------- */
+var AI_STREAM_OK=typeof ReadableStream==='function'&&typeof TextDecoder==='function'&&typeof Response!=='undefined'&&'body' in Response.prototype&&!!window.AbortController&&!!window.fetch;
+function aiReadSSE(res,onDelta,idleMs,ac){
+ var rd=res.body.getReader(),dec=new TextDecoder('utf-8'),buf='',out='',stop='',err='',cut=false,idle=0;
+ function arm(){clearTimeout(idle);idle=setTimeout(function(){try{ac.abort();}catch(e){}},idleMs);}
+ function eat(blk){blk.split(/\r?\n/).forEach(function(line){
+  if(line.indexOf('data:')!==0)return;
+  var j;try{j=JSON.parse(line.slice(5).trim());}catch(e){return;}if(!j)return;
+  if(j.type==='content_block_delta'&&j.delta&&j.delta.type==='text_delta'&&j.delta.text){out+=j.delta.text;if(onDelta)onDelta(out);}
+  else if(j.type==='message_delta'&&j.delta&&j.delta.stop_reason)stop=j.delta.stop_reason;
+  else if(j.type==='error')err=(j.error&&j.error.message)||'stream error';
+ });}
+ arm();
+ function pump(){return rd.read().then(function(x){
+  if(x.done)return;arm();buf+=dec.decode(x.value,{stream:true});
+  var k;while((k=buf.search(/\r?\n\r?\n/))>=0){var blk=buf.slice(0,k);buf=buf.slice(k).replace(/^\r?\n\r?\n/,'');eat(blk);}
+  return pump();
+ });}
+ return pump().then(function(){if(buf.trim())eat(buf);},function(){cut=true;}).then(function(){clearTimeout(idle);return {out:out,stop:stop,err:err,cut:cut};});
+}
+/* 與 aiOne 同樣的回呼 cb(err,out,stop)；串流失敗或空串流時改用原本的 aiOne（含重試） */
+function aiOneS(msgs,cb,onDelta){
+ if(!onDelta||!AI_STREAM_OK){aiOne(msgs,cb);return;}
+ var ac=new AbortController(),tm=setTimeout(function(){try{ac.abort();}catch(e){}},70000),fin=false;
+ function fb(){if(fin)return;fin=true;clearTimeout(tm);aiOne(msgs,cb);}
+ function ok(out,stop){if(fin)return;fin=true;clearTimeout(tm);cb(null,out,stop);}
+ fetch(AI_URL,{method:'POST',headers:{'Content-Type':'application/json'},signal:ac.signal,body:JSON.stringify({system:aiSystem(),messages:msgs,max_tokens:1400,stream:true})}).then(function(res){
+  var ct=(res.headers&&res.headers.get&&res.headers.get('content-type'))||'';
+  if(res.ok&&/text\/event-stream/i.test(ct)&&res.body&&res.body.getReader){
+   clearTimeout(tm);
+   return aiReadSSE(res,onDelta,30000,ac).then(function(g){if(!g.out){fb();return;}ok(g.out,(g.cut||g.err)?'max_tokens':(g.stop||''));});
+  }
+  if(!res.ok){fb();return;}
+  return res.json().then(function(d){
+   var out='',stop='';
+   try{stop=d.stop_reason||(d.choices&&d.choices[0]&&d.choices[0].finish_reason)||'';if(d&&d.content&&d.content.length){for(var i=0;i<d.content.length;i++)out+=d.content[i].text||'';}else if(d)out=d.reply||d.text||d.message||'';}catch(e){}
+   if(out)ok(out,stop);else fb();
+  });
+ })['catch'](fb);
+}
+/* 第一個字到才整頁重畫一次（「小智正在思考」換成回答），之後只更新這一則的內文，約每 100 毫秒一次 */
+var AIL={timer:0};
+function aiLive(txt){
+ ui.aiLive=txt;
+ if(!ui.aiLiveShown){ui.aiLiveShown=true;ui.aiCont=false;render();setTimeout(function(){var e=$('aiLive');if(e&&e.scrollIntoView){try{e.scrollIntoView({block:'start'});}catch(x){}}},80);return;}
+ if(AIL.timer)return;
+ AIL.timer=setTimeout(function(){AIL.timer=0;var e=$('aiLiveBody');if(e)e.innerHTML=mdHtml(ui.aiLive);},100);
+}
+function aiLiveEnd(){clearTimeout(AIL.timer);AIL.timer=0;ui.aiKeep=ui.aiLiveShown?(window.pageYOffset||0):null;ui.aiLive='';ui.aiLiveShown=false;}
+function aiDone(){render();if(ui.aiKeep!=null){try{window.scrollTo(0,ui.aiKeep);}catch(e){}ui.aiKeep=null;}}
 function aiTrunc(text,stop){
  if(stop==='max_tokens'||stop==='length')return 'sure';
  if(!stop&&text.length>600&&!/[。！？.!?」”）)\]*]\s*$/.test(text))return 'guess';
@@ -315,14 +365,14 @@ function aiJoin(a,b){
 }
 function aiCall(msgs,cb){
  var acc='',rounds=0;
- function step(m){aiOne(m,function(err,out,stop){
+ function step(m){var base=acc;aiOneS(m,function(err,out,stop){
   if(err){if(acc)cb(null,acc);else cb(err);return;}
   acc=acc?aiJoin(acc,out):out.replace(/^\s+|\s+$/g,'');
   var tr2=aiTrunc(acc,stop);rounds++;
-  if(tr2&&rounds<(tr2==='sure'?5:2)){ui.aiCont=true;render();
+  if(tr2&&rounds<(tr2==='sure'?5:2)){if(ui.aiLiveShown)ui.aiLive=acc;else{ui.aiCont=true;render();}
    step(msgs.concat([{role:'assistant',content:acc},{role:'user',content:T('請從中斷的地方直接接著寫完，不要重複已經寫過的內容。','Please continue exactly where you stopped, without repeating anything.')}]));}
   else{ui.aiCont=false;cb(null,acc.replace(/\s+$/,''));}
- });}
+ },function(part){aiLive(base?aiJoin(base,part):part.replace(/^\s+/,''));});}
  step(msgs);
 }
 function mdHtml(s){

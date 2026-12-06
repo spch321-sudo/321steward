@@ -497,7 +497,7 @@ function aiIntro0(mode){var M={w:['週檢討','weekly review'],m:['月回顧','m
 function aiStart(){
  var hd=aiHolder(),mode=ui.aiMode,msgs=[{role:'user',content:aiIntro(mode)+ctxFor(mode)}];
  hd.chat=msgs;ui.aiBusy=true;ui.aiErr='';ui.crisis=false;stopSpeak();save();render();
- aiCall(msgs,function(err,out){ui.aiBusy=false;if(err){ui.aiErr=err;}else{hd.chat.push({role:'assistant',content:out,ok:1});foldOld(hd.chat);save();}render();});
+ aiCall(msgs,function(err,out){ui.aiBusy=false;aiLiveEnd();if(err){ui.aiErr=err;}else{hd.chat.push({role:'assistant',content:out,ok:1});foldOld(hd.chat);save();}aiDone();});
 }
 function aiAsk(q){
  q=q||val('ai_q');var rv=aiHolder();if(!q||!rv.chat)return;
@@ -505,7 +505,7 @@ function aiAsk(q){
  rv.chat.push({role:'user',content:q});ui.aiBusy=true;ui.aiErr='';save();render();
  var msgs=[],i;for(i=0;i<rv.chat.length;i++)msgs.push({role:rv.chat[i].role,content:rv.chat[i].content});
  if(msgs.length>12)msgs=[msgs[0]].concat(msgs.slice(-11));if(msgs[1]&&msgs[1].role==='user')msgs.splice(1,1);
- aiCall(msgs,function(err,out){ui.aiBusy=false;if(err){ui.aiErr=err;rv.chat.pop();}else{rv.chat.push({role:'assistant',content:out,ok:1});foldOld(rv.chat);}save();render();});
+ aiCall(msgs,function(err,out){ui.aiBusy=false;aiLiveEnd();if(err){ui.aiErr=err;rv.chat.pop();}else{rv.chat.push({role:'assistant',content:out,ok:1});foldOld(rv.chat);}save();aiDone();});
 }
 function aiCard(){
  var r=rangeOf(ui.aiMode),rv=aiHolder(),chat=rv.chat||[],h,i,last=-1,MODES=[['w',['這週','Week']],['m',['這個月','Month']],['y',['今年','Year']]];
@@ -529,7 +529,7 @@ function aiCard(){
     '<button class="btn ghost sm" data-act="aiImg" data-id="'+i+'">'+ic('image',16)+T('做成美圖','Card')+'</button></div></div>';
    if(i===last&&m.ok&&!ui.aiBusy){var fu=FU[L==='zh'||L==='zs'?'zh':'en'];h+='<div class="fu">';for(var j=0;j<fu.length;j++)h+='<button class="chip-btn" data-act="aiFu" data-id="'+j+'">'+esc(NEW[L]?T(FU.zh[j][0],FU.en[j][0]):T(fu[j][0],fu[j][0]))+'</button>';h+='</div>';}
   }
-  if(ui.aiBusy)h+='<div class="msg ai"><p class="empty">'+(ui.aiCont?T('小智還在接著寫…','Xiaozhi is still writing…'):T('小智正在禱告思想……','Xiaozhi is thinking…'))+'</p></div>';
+  if(ui.aiBusy&&ui.aiLive)h+='<div class="msg ai" id="aiLive"><div class="who">'+ic('spark',15)+T('小智','Xiaozhi')+'</div><div class="msg-body" id="aiLiveBody">'+mdHtml(ui.aiLive)+'</div></div>';else if(ui.aiBusy)h+='<div class="msg ai"><p class="empty">'+(ui.aiCont?T('小智還在接著寫…','Xiaozhi is still writing…'):T('小智正在禱告思想……','Xiaozhi is thinking…'))+'</p></div>';
   h+='</div>';
   if(ui.crisis)h+=crisisCard();
   h+='<div class="inl"><input id="ai_q" class="grow" placeholder="'+T('追問小智','Ask a follow-up')+'" aria-label="'+T('追問','Follow-up')+'"><button class="btn sm" data-act="aiAsk"'+(ui.aiBusy?' disabled':'')+'>'+T('送出','Send')+'</button></div>'+

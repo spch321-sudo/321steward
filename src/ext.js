@@ -172,7 +172,7 @@ function shareCard(){
  cv.toBlob(function(b){
   if(!b){showImg();return;}
   var f=null;try{f=new File([b],'321steward-card.png',{type:'image/png'});}catch(e){}
-  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:T('321管家','321 Steward')}).then(function(){},function(){showImg();});}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(function(){},function(){showImg();});}
   else showImg();
  },'image/png');
 }

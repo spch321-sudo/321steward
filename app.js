@@ -16,7 +16,7 @@ function tr(a){return T(a[0],a[1]);}
 function fmtP(s,a){return String(s).replace(/\{(\d+)\}/g,function(m,i){return a[+i]==null?'':a[+i];});}
 /* T2：動態字串。zh 內以 {0}{1} 為佔位；a 為參數陣列；en 為已組好的英文；b 為其他語言用的參數（預設同 a） */
 function T2(zh,en,a,b){if(NEW[L]){if(FE)return en;return (D&&D.hasOwnProperty(zh))?fmtP(D[zh],b||a):en;}if(L==='en')return en;return T(fmtP(zh,a),'');}
-function loadDict(l,cb){if(!NEW[l]){D=null;cb();return;}var w=window.__I18N&&window.__I18N[l];if(w){D=w;cb();return;}var sc=document.createElement('script');sc.src='i18n-'+l+'.js?v=v2026.1127.1156-st1205-xc1224-sh1226-eco1230-hub1230-td1230-gp1230';sc.onload=function(){D=(window.__I18N&&window.__I18N[l])||{};cb();};sc.onerror=function(){D={};cb();};(document.head||document.documentElement).appendChild(sc);}
+function loadDict(l,cb){if(!NEW[l]){D=null;cb();return;}var w=window.__I18N&&window.__I18N[l];if(w){D=w;cb();return;}var sc=document.createElement('script');sc.src='i18n-'+l+'.js?v=v2026.1127.1156-st1205-xc1224-sh1226-eco1230-hub1230-td1230-gp1230-tp1230';sc.onload=function(){D=(window.__I18N&&window.__I18N[l])||{};cb();};sc.onerror=function(){D={};cb();};(document.head||document.documentElement).appendChild(sc);}
 function start(){
 
 var PLANNER_URL='https://spch321-sudo.github.io/321planner/';
@@ -546,7 +546,7 @@ document.addEventListener('input',function(e){
 window.addEventListener('storage',function(e){if(e.key&&e.key.indexOf('p4_sched')===0&&view==='today')render();});
 
 /* ================= 321 App 共用功能（ES5）：字級、主題、朗讀、經文美圖、空中團契、自動更新、小智強化 ================= */
-var APPVER='v2026.1127.1156-st1205-xc1224-sh1226-eco1230-hub1230-td1230-gp1230';
+var APPVER='v2026.1127.1156-st1205-xc1224-sh1226-eco1230-hub1230-td1230-gp1230-tp1230';
 var SETK='steward321.set',SET={font:0,theme:''};
 try{var _st=JSON.parse(localStorage.getItem(SETK)||'{}');if(_st){SET.font=+_st.font||0;SET.theme=_st.theme||'';}}catch(e){}
 function saveSet(){try{localStorage.setItem(SETK,JSON.stringify(SET));}catch(e){}}
